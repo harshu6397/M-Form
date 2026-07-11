@@ -1,24 +1,27 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import project2Image from "@assets/generated_images/project-2.jpg";
+import project3Image from "@assets/generated_images/project-3.jpg";
+import project1Image from "@assets/generated_images/project-1.jpg";
 
 const projects = [
   {
     title: "Skyline Residential Towers",
     location: "Chicago, IL",
     stats: "45 Stories | 12-Day Floor Cycle",
-    image: "/attached_assets/generated_images/project-2.jpg",
+    image: project2Image,
   },
   {
     title: "Nova Commercial Hub",
     location: "Austin, TX",
     stats: "1.2M Sq Ft | Exposed Concrete Finish",
-    image: "/attached_assets/generated_images/project-3.jpg",
+    image: project3Image,
   },
   {
     title: "Apex High-Density Housing",
     location: "Miami, FL",
     stats: "8 Towers | Monolithic Pouring",
-    image: "/attached_assets/generated_images/project-1.jpg",
+    image: project1Image,
   }
 ];
 

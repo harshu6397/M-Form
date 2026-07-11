@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Ruler, Timer, ShieldCheck, Factory } from "lucide-react";
+import aboutTextureImage from "@assets/generated_images/about-texture-v2.jpg";
 
 export function About() {
   const features = [
@@ -75,7 +76,7 @@ export function About() {
             className="relative h-[600px] w-full hidden lg:block"
           >
             <img
-              src="/attached_assets/generated_images/about-texture.jpg"
+              src={aboutTextureImage}
               alt="Raw concrete and aluminium texture"
               className="absolute inset-0 w-full h-full object-cover border-l-8 border-secondary grayscale hover:grayscale-0 transition-all duration-700"
             />

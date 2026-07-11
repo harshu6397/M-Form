@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import heroBgImage from "@assets/generated_images/hero-bg-v2.jpg";
 
 export function Hero() {
   return (
@@ -8,30 +9,19 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/60 z-10" />
         <img
-          src="/attached_assets/generated_images/hero-bg.jpg"
-          alt="Aluminium formwork construction site"
+          src={heroBgImage}
+          alt="Under-construction high-rise building with a tower crane and engineers in safety helmets"
           className="w-full h-full object-cover object-center"
         />
       </div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-20 pt-20">
         <div className="max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="inline-block border border-secondary/50 bg-secondary/10 px-4 py-1.5 mb-6 backdrop-blur-sm"
-          >
-            <span className="text-secondary font-display font-bold tracking-widest text-sm uppercase">
-              Engineering-Grade Construction Solutions
-            </span>
-          </motion.div>
-          
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white uppercase leading-[1.1] mb-8"
+            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white uppercase leading-[1.15] mb-8"
           >
             Industrial Precision.<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-white">
@@ -63,7 +53,7 @@ export function Hero() {
             </a>
             <a
               href="#projects"
-              className="flex items-center justify-center px-8 py-4 font-display font-bold uppercase tracking-wider text-white border border-white/30 hover:bg-white/10 transition-colors"
+              className="flex items-center justify-center px-8 py-4 font-display font-bold uppercase tracking-wider text-white bg-white/10 backdrop-blur-sm border-2 border-white hover:bg-white hover:text-primary transition-colors"
             >
               View Projects
             </a>

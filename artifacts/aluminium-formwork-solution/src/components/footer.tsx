@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground border-t border-white/10 pt-16 pb-8">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
+        <div className="grid md:grid-cols-3 gap-12 mb-12">
           
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
@@ -27,16 +27,6 @@ export function Footer() {
               <li><a href="#projects" className="hover:text-secondary transition-colors">Projects</a></li>
               <li><a href="#leadership" className="hover:text-secondary transition-colors">Leadership</a></li>
               <li><a href="#contact" className="hover:text-secondary transition-colors">Contact</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="font-display font-bold text-white uppercase tracking-wider mb-6">Legal</h4>
-            <ul className="space-y-3 text-gray-400">
-              <li><a href="#" className="hover:text-secondary transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Product Warranty</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors">Safety Guidelines</a></li>
             </ul>
           </div>
           
