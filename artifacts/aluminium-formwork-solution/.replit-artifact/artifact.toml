@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Aluminium Formwork Solution"
+version = "1.0.0"
+id = "artifacts/aluminium-formwork-solution"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19718
+
+[services.development]
+run = "pnpm --filter @workspace/aluminium-formwork-solution run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/aluminium-formwork-solution", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/aluminium-formwork-solution/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19718"
+BASE_PATH = "/"
