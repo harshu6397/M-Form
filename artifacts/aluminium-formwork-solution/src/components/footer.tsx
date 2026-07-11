@@ -37,7 +37,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} AluForm Solution Inc. All rights reserved.
           </p>
           <div className="text-gray-500 text-sm flex gap-6">
-            <span>Houston, TX</span>
+            <span>Annaram, Telangana, India</span>
             <span>Est. 2008</span>
           </div>
         </div>
