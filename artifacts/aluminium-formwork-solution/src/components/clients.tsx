@@ -1,14 +1,13 @@
 import { motion } from "framer-motion";
 
 const clients = [
-  { name: "Apex Builders Group", type: "Developer" },
-  { name: "Ironclad Constructors", type: "General Contractor" },
-  { name: "Meridian Towers Inc.", type: "Real Estate Developer" },
-  { name: "Stellar Infrastructure", type: "Civil Engineering" },
-  { name: "Vanguard Concrete", type: "Subcontractor" },
-  { name: "Zenith Holdings", type: "Mass Housing Developer" },
-  { name: "Tectonica Engineering", type: "Structural Engineering" },
-  { name: "Pinnacle Developments", type: "Commercial Developer" },
+  { name: "L & T Construction" },
+  { name: "Shapoorji Pallonji" },
+  { name: "Leighton India" },
+  { name: "CRC Builders, Noida" },
+  { name: "CTC Projects Private Limited" },
+  { name: "SRR Builders, Hyderabad" },
+  { name: "Lloyeds Realty Developers Limited" },
 ];
 
 export function Clients() {
@@ -34,9 +33,6 @@ export function Clients() {
             >
               <div className="font-display font-bold text-foreground uppercase text-sm md:text-base group-hover:text-secondary transition-colors">
                 {client.name}
-              </div>
-              <div className="text-xs text-muted-foreground mt-2 uppercase tracking-wider">
-                {client.type}
               </div>
             </motion.div>
           ))}

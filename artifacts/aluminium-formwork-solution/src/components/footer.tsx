@@ -2,9 +2,9 @@ import { HardHat } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground border-t border-white/10 pt-16 pb-8">
+    <footer className="bg-primary text-primary-foreground border-t border-white/10 pt-8 pb-4">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
+        <div className="grid md:grid-cols-3 gap-8 mb-6">
           
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
@@ -32,7 +32,7 @@ export function Footer() {
           
         </div>
         
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-500 text-sm">
             &copy; {new Date().getFullYear()} AluForm Solution Inc. All rights reserved.
           </p>
