@@ -1,4 +1,4 @@
-import mformLogo from "@assets/generated_images/mform-logo-transparent.png";
+import mformLogo from "@assets/generated_images/mform-logo-v2.png";
 
 export function Footer() {
   return (

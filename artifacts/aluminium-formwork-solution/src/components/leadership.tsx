@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 import { Scale, Calculator, Users } from "lucide-react";
 
 const directors = [
-  { name: "Mr. Anil Jha",         title: "Director",      initials: "AJ" },
-  { name: "Mr. Jitender Dass",    title: "Director",      initials: "JD" },
-  { name: "Mr. Pravin K L Karna", title: "Co-Director",   initials: "PK" },
-  { name: "Ms. Upasna Raj",       title: "Head — Finance & Accounts",        initials: "UR" },
-  { name: "Mr. Ravinder Kumar",   title: "Head — Project & Planning",         initials: "RK" },
+  { name: "Mr. Anil Jha",         title: "Director",                    initials: "AJ" },
+  { name: "Mr. Jitender Dass",    title: "Co-Director",                 initials: "JD" },
+  { name: "Mr. Pravin K L Karna", title: "Head — Finance & Accounts",   initials: "PK" },
+  { name: "Ms. Upasna Raj",       title: "Head — Project & Planning",   initials: "UR" },
+  { name: "Mr. Ravinder Kumar",   title: "Head — Production Planning",  initials: "RK" },
 ];
 
 const consultancy = [
@@ -32,7 +32,6 @@ export function Leadership() {
     <section id="leadership" className="py-20 bg-background">
       <div className="container mx-auto px-6 md:px-12">
 
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -55,7 +54,7 @@ export function Leadership() {
         </motion.div>
 
         {/* Leadership cards */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 mb-14">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 mb-12">
           {directors.map((member, index) => (
             <motion.div
               key={index}
@@ -65,7 +64,6 @@ export function Leadership() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group"
             >
-              {/* Avatar placeholder */}
               <div className="bg-muted aspect-square mb-4 flex items-center justify-center border border-border group-hover:border-secondary transition-colors relative overflow-hidden">
                 <div className="text-6xl font-display font-bold text-foreground/10 group-hover:text-secondary/20 transition-colors select-none">
                   {member.initials}
@@ -74,7 +72,6 @@ export function Leadership() {
                 <div className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-muted-foreground/30" />
                 <div className="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </div>
-
               <h4 className="font-display font-bold text-foreground uppercase text-sm mb-0.5 leading-snug">{member.name}</h4>
               <p className="text-secondary font-medium text-xs uppercase tracking-wide">{member.title}</p>
             </motion.div>
@@ -90,11 +87,9 @@ export function Leadership() {
           className="border border-border bg-card p-8 relative overflow-hidden"
         >
           <div className="absolute top-0 left-0 w-full h-0.5 bg-secondary" />
-
           <h4 className="font-display font-bold text-foreground uppercase tracking-widest text-sm mb-6">
             Legal &amp; Consultancy Team
           </h4>
-
           <div className="grid sm:grid-cols-3 gap-8">
             {consultancy.map((group, index) => (
               <div key={index}>

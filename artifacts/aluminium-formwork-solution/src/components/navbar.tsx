@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mformLogo from "@assets/generated_images/mform-logo-transparent.png";
+import mformLogo from "@assets/generated_images/mform-logo-v2.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,10 +14,10 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Projects", href: "#projects" },
-    { name: "Clients", href: "#clients" },
+    { name: "About",      href: "#about" },
+    { name: "Services",   href: "#services" },
+    { name: "Projects",   href: "#projects" },
+    { name: "Clients",    href: "#clients" },
     { name: "Leadership", href: "#leadership" },
   ];
 
@@ -30,12 +30,11 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo — transparent PNG works on both dark hero and scrolled bg */}
         <a href="#home" className="flex items-center z-50">
           <img
             src={mformLogo}
-            alt="M-FORM Aluminium Formwork — Redefining Excellence"
-            className={`h-12 w-auto object-contain transition-all duration-300 ${isScrolled ? "brightness-75" : "brightness-100"}`}
+            alt="M-FORM Aluminium Formwork"
+            className="h-12 w-auto object-contain"
           />
         </a>
 
@@ -75,7 +74,7 @@ export function Navbar() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-40 flex flex-col items-center justify-center gap-8">
-          <img src={mformLogo} alt="M-FORM" className="h-16 w-auto object-contain mb-4 brightness-75" />
+          <img src={mformLogo} alt="M-FORM" className="h-16 w-auto object-contain mb-4" />
           {navLinks.map((link) => (
             <a
               key={link.name}
