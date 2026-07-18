@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mformLogo from "@assets/Logo_Redefinning_Excellence_-_MForm_1784360404955.jpeg";
+import mformLogo from "@assets/generated_images/mform-logo-transparent.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -26,16 +26,16 @@ export function Navbar() {
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
           ? "bg-background/95 backdrop-blur-md shadow-md py-1"
-          : "bg-black/40 backdrop-blur-sm py-1"
+          : "bg-black/30 backdrop-blur-sm py-1"
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo */}
+        {/* Logo — transparent PNG works on both dark hero and scrolled bg */}
         <a href="#home" className="flex items-center z-50">
           <img
             src={mformLogo}
-            alt="M-FORM Aluminium Formwork – Redefining Excellence"
-            className="h-14 w-auto object-contain"
+            alt="M-FORM Aluminium Formwork — Redefining Excellence"
+            className={`h-12 w-auto object-contain transition-all duration-300 ${isScrolled ? "brightness-75" : "brightness-100"}`}
           />
         </a>
 
@@ -60,7 +60,7 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Nav Toggle */}
+        {/* Mobile Toggle */}
         <button
           className={`md:hidden z-50 p-2 ${isScrolled || isMobileMenuOpen ? "text-foreground" : "text-white"}`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -72,10 +72,10 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Nav Menu */}
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-40 flex flex-col items-center justify-center gap-8">
-          <img src={mformLogo} alt="M-FORM" className="h-16 w-auto object-contain mb-4" />
+          <img src={mformLogo} alt="M-FORM" className="h-16 w-auto object-contain mb-4 brightness-75" />
           {navLinks.map((link) => (
             <a
               key={link.name}

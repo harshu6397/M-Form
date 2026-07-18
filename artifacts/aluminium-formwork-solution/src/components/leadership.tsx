@@ -1,75 +1,120 @@
 import { motion } from "framer-motion";
+import { Scale, Calculator, Users } from "lucide-react";
 
-const team = [
+const directors = [
+  { name: "Mr. Anil Jha",         title: "Director",      initials: "AJ" },
+  { name: "Mr. Jitender Dass",    title: "Director",      initials: "JD" },
+  { name: "Mr. Pravin K L Karna", title: "Co-Director",   initials: "PK" },
+  { name: "Ms. Upasna Raj",       title: "Head — Finance & Accounts",        initials: "UR" },
+  { name: "Mr. Ravinder Kumar",   title: "Head — Project & Planning",         initials: "RK" },
+];
+
+const consultancy = [
   {
-    name: "Marcus Reynolds",
-    title: "Chief Executive Officer",
-    bio: "Over 25 years of experience in structural engineering and mass housing development.",
-    initials: "MR"
+    group: "Legal",
+    icon: <Scale size={18} />,
+    members: ["Advocate K.C. Dixit", "Advocate Ashok Chikara"],
   },
   {
-    name: "Sarah Jenkins, PE",
-    title: "Head of Engineering",
-    bio: "Specializes in high-rise structural dynamics and formwork safety systems.",
-    initials: "SJ"
+    group: "Chartered Accountants",
+    icon: <Calculator size={18} />,
+    members: ["CA Supriya Sharma"],
   },
   {
-    name: "David Chen",
-    title: "VP of Operations",
-    bio: "Optimizes our global supply chain and manufacturing precision.",
-    initials: "DC"
+    group: "Women Cell",
+    icon: <Users size={18} />,
+    members: ["Advocate Ranjna Dass"],
   },
-  {
-    name: "Elena Rostova",
-    title: "Director of Technical Sales",
-    bio: "Bridges the gap between engineering capabilities and client project requirements.",
-    initials: "ER"
-  }
 ];
 
 export function Leadership() {
   return (
-    <section id="leadership" className="py-24 bg-background">
+    <section id="leadership" className="py-20 bg-background">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-          <div className="max-w-2xl">
-            <h2 className="text-secondary font-display font-bold tracking-widest uppercase mb-4">Leadership</h2>
-            <h3 className="text-4xl md:text-5xl font-display font-bold text-foreground uppercase">
+
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6"
+        >
+          <div>
+            <div className="flex items-center gap-4 mb-4">
+              <div className="h-[2px] w-10 bg-secondary" />
+              <h2 className="text-secondary font-display font-bold tracking-widest uppercase text-sm">Leadership</h2>
+            </div>
+            <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground uppercase">
               The minds behind the metal.
             </h3>
           </div>
-          <p className="text-muted-foreground max-w-md">
-            Our leadership team combines decades of on-site construction experience with advanced mechanical engineering expertise.
+          <p className="text-muted-foreground max-w-sm text-sm">
+            A multidisciplinary leadership team combining construction expertise, financial acumen, and strategic vision.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {team.map((member, index) => (
+        {/* Leadership cards */}
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 mb-14">
+          {directors.map((member, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group"
             >
-              <div className="bg-muted aspect-square mb-6 flex items-center justify-center border border-border group-hover:border-secondary transition-colors relative overflow-hidden">
-                {/* Placeholder for actual photo - using brutalist initials design */}
-                <div className="text-7xl font-display font-bold text-foreground/10 group-hover:text-secondary/20 transition-colors">
+              {/* Avatar placeholder */}
+              <div className="bg-muted aspect-square mb-4 flex items-center justify-center border border-border group-hover:border-secondary transition-colors relative overflow-hidden">
+                <div className="text-6xl font-display font-bold text-foreground/10 group-hover:text-secondary/20 transition-colors select-none">
                   {member.initials}
                 </div>
-                
-                {/* Decorative structural lines */}
-                <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-muted-foreground/30" />
-                <div className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-muted-foreground/30" />
+                <div className="absolute top-3 left-3 w-3 h-3 border-t border-l border-muted-foreground/30" />
+                <div className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-muted-foreground/30" />
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </div>
-              
-              <h4 className="text-xl font-display font-bold text-foreground uppercase mb-1">{member.name}</h4>
-              <p className="text-secondary font-medium text-sm uppercase tracking-wider mb-4">{member.title}</p>
-              <p className="text-muted-foreground text-sm leading-relaxed">{member.bio}</p>
+
+              <h4 className="font-display font-bold text-foreground uppercase text-sm mb-0.5 leading-snug">{member.name}</h4>
+              <p className="text-secondary font-medium text-xs uppercase tracking-wide">{member.title}</p>
             </motion.div>
           ))}
         </div>
+
+        {/* Legal & Consultancy panel */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="border border-border bg-card p-8 relative overflow-hidden"
+        >
+          <div className="absolute top-0 left-0 w-full h-0.5 bg-secondary" />
+
+          <h4 className="font-display font-bold text-foreground uppercase tracking-widest text-sm mb-6">
+            Legal &amp; Consultancy Team
+          </h4>
+
+          <div className="grid sm:grid-cols-3 gap-8">
+            {consultancy.map((group, index) => (
+              <div key={index}>
+                <div className="flex items-center gap-2 text-secondary mb-3">
+                  {group.icon}
+                  <span className="font-display font-bold uppercase tracking-wider text-xs">{group.group}</span>
+                </div>
+                <ul className="space-y-1.5">
+                  {group.members.map((member, i) => (
+                    <li key={i} className="text-muted-foreground text-sm flex items-center gap-2">
+                      <span className="w-1 h-1 bg-secondary/60 rotate-45 inline-block shrink-0" />
+                      {member}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
       </div>
     </section>
   );

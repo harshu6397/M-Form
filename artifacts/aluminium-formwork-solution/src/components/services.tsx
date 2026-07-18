@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { HardHat, BookOpen, Cpu } from "lucide-react";
-import siteImg1 from "@assets/What_we_offer_3_1784359894822.jpg";
-import siteImg2 from "@assets/what__1784359894822.jpg";
-import siteImg3 from "@assets/what_we_offer_1784359894823.jpg";
+import siteImg1 from "@assets/generated_images/service-onsite.jpg";
+import siteImg2 from "@assets/generated_images/service-training.jpg";
+import siteImg3 from "@assets/generated_images/service-technical.jpg";
 
 const services = [
   {
@@ -10,7 +10,7 @@ const services = [
     number: "01",
     title: "On-Site Technical Assistance",
     image: siteImg1,
-    imageAlt: "Aluminium formwork ceiling panels with props installed on site",
+    imageAlt: "Aluminium formwork panels and prop supports installed on a construction slab",
     description:
       "Our site technicians are hands-on throughout your project lifecycle — guiding your team on component codes, receiving materials, and ensuring the safest, most efficient use of our equipment. From erection and casting to stripping and shifting, we work alongside you to achieve your desired casting cycle.",
   },
@@ -19,7 +19,7 @@ const services = [
     number: "02",
     title: "Demonstration & Training",
     image: siteImg2,
-    imageAlt: "Fully assembled aluminium formwork mock-up structure",
+    imageAlt: "Fully assembled aluminium formwork mock-up structure in a training facility",
     description:
       "We provide dedicated mock-up arrangements for a thorough, hands-on understanding of our system before work begins. Training is conducted at our demonstration facilities or directly at your site, giving every team member the knowledge and confidence to work safely with our equipment.",
   },
@@ -28,7 +28,7 @@ const services = [
     number: "03",
     title: "Technical Design & Planning",
     image: siteImg3,
-    imageAlt: "Stacked aluminium formwork panels in the production facility",
+    imageAlt: "Organised aluminium formwork panels in a production facility",
     description:
       "On receipt of your GFC drawings, our designers overlay structural and architectural drawings to prepare a precise Shell Plan — eliminating dimensional gaps and freezing all concrete features. Once approved, we proceed with detailed modular and formwork assembly drawings, ensuring complete accuracy before panels reach your site.",
   },
@@ -65,14 +65,14 @@ export function Services() {
               transition={{ duration: 0.6, delay: index * 0.12 }}
               className="group bg-white/5 hover:bg-white/10 transition-colors duration-300 overflow-hidden"
             >
-              {/* Site photo */}
+              {/* HD site photo */}
               <div className="relative h-52 overflow-hidden">
                 <img
                   src={service.image}
                   alt={service.imageAlt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90 group-hover:brightness-100"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
                 <div className="absolute bottom-4 left-4 flex items-center gap-2">
                   <div className="text-secondary">{service.icon}</div>
                   <span className="font-display font-bold text-3xl text-white/20 leading-none">{service.number}</span>
