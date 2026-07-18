@@ -3,10 +3,18 @@ import { motion } from "framer-motion";
 import project1Image from "@assets/generated_images/project-1.jpg";
 import project2Image from "@assets/generated_images/project-2.jpg";
 import project3Image from "@assets/generated_images/project-3.jpg";
-// Small cards — user-uploaded formwork site photos
-import siteA from "@assets/What_we_offer_3_1784359894822.jpg";
-import siteB from "@assets/what__1784359894822.jpg";
-import siteC from "@assets/what_we_offer_1784359894823.jpg";
+// Small cards — user-uploaded project photos (one per project)
+import smallImg1  from "@assets/projects_1784363875721.jpg";
+import smallImg2  from "@assets/projects2_1784363875721.jpg";
+import smallImg3  from "@assets/projects3_1784363875721.jpg";
+import smallImg4  from "@assets/projects4_1784363875720.jpg";
+import smallImg5  from "@assets/projects5_1784363875720.jpg";
+import smallImg6  from "@assets/projects6_1784363875720.jpg";
+import smallImg7  from "@assets/projects8_1784363875720.jpg";
+import smallImg8  from "@assets/projectss9_1784363875719.jpg";
+import smallImg9  from "@assets/projects10_1784363875719.jpg";
+import smallImg10 from "@assets/projects11_1784363875719.jpg";
+import smallImg11 from "@assets/projects12_1784363875718.jpg";
 
 type Category = "Residential" | "Affordable Housing" | "Commercial" | "Institutional" | "Infrastructure" | "Government Housing";
 
@@ -25,20 +33,18 @@ const featuredProjects: { title: string; location: string; category: Category; i
   { title: "APTIDCO",       location: "Vijayawada, Andhra Pradesh", category: "Government Housing", image: project1Image, client: "Government of Andhra Pradesh" },
 ];
 
-const smallSiteImages = [siteA, siteB, siteC];
-
-const moreProjects: { title: string; location: string; category: Category }[] = [
-  { title: "New Kolkata Sangam",          location: "Serampore, West Bengal",     category: "Residential" },
-  { title: "Rubrick Tripura",             location: "Hyderabad, Telangana",       category: "Residential" },
-  { title: "Sublimis",                    location: "Greater Noida West, UP",     category: "Residential" },
-  { title: "The Botanika",                location: "Hyderabad, Telangana",       category: "Residential" },
-  { title: "Fairfox EON Commercial Park", location: "Noida, UP",                  category: "Commercial" },
-  { title: "Siraspur Hospital — CPWD",    location: "Delhi",                      category: "Institutional" },
-  { title: "Royal Casa",                  location: "Coimbatore, Tamil Nadu",     category: "Institutional" },
-  { title: "Brahmacorp Business Park",    location: "Pune, Maharashtra",          category: "Commercial" },
-  { title: "Laurus Synthesis R&D Centre", location: "Hyderabad, Telangana",      category: "Institutional" },
-  { title: "HL City Group Housing",       location: "Bahadurgarh, Haryana",       category: "Affordable Housing" },
-  { title: "Retaining Wall — NHAI",       location: "Jodhpur, Rajasthan",         category: "Infrastructure" },
+const moreProjects: { title: string; location: string; category: Category; image: string }[] = [
+  { title: "New Kolkata Sangam",          location: "Serampore, West Bengal",     category: "Residential",        image: smallImg1  },
+  { title: "Rubrick Tripura",             location: "Hyderabad, Telangana",       category: "Residential",        image: smallImg2  },
+  { title: "Sublimis",                    location: "Greater Noida West, UP",     category: "Residential",        image: smallImg3  },
+  { title: "The Botanika",                location: "Hyderabad, Telangana",       category: "Residential",        image: smallImg4  },
+  { title: "Fairfox EON Commercial Park", location: "Noida, UP",                  category: "Commercial",         image: smallImg5  },
+  { title: "Siraspur Hospital — CPWD",    location: "Delhi",                      category: "Institutional",      image: smallImg6  },
+  { title: "Royal Casa",                  location: "Coimbatore, Tamil Nadu",     category: "Institutional",      image: smallImg7  },
+  { title: "Brahmacorp Business Park",    location: "Pune, Maharashtra",          category: "Commercial",         image: smallImg8  },
+  { title: "Laurus Synthesis R&D Centre", location: "Hyderabad, Telangana",      category: "Institutional",      image: smallImg9  },
+  { title: "HL City Group Housing",       location: "Bahadurgarh, Haryana",       category: "Affordable Housing", image: smallImg10 },
+  { title: "Retaining Wall — NHAI",       location: "Jodhpur, Rajasthan",         category: "Infrastructure",     image: smallImg11 },
 ];
 
 export function Projects() {
@@ -67,7 +73,7 @@ export function Projects() {
           </p>
         </motion.div>
 
-        {/* Featured top 3 with original project images */}
+        {/* Featured top 3 */}
         <div className="grid lg:grid-cols-3 gap-5 mb-5">
           {featuredProjects.map((project, index) => (
             <motion.div
@@ -101,7 +107,7 @@ export function Projects() {
           ))}
         </div>
 
-        {/* Remaining 11 — compact grid using user-uploaded site photos */}
+        {/* Remaining 11 — compact grid with individual project photos */}
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {moreProjects.map((project, index) => (
             <motion.div
@@ -114,11 +120,11 @@ export function Projects() {
             >
               <div className="relative h-32 overflow-hidden bg-black">
                 <img
-                  src={smallSiteImages[index % 3]}
+                  src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover opacity-75 group-hover:opacity-95 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <span className={`absolute top-2 left-2 text-[9px] font-display font-bold uppercase tracking-wide px-1.5 py-0.5 ${categoryBadge[project.category]}`}>
                   {project.category}
                 </span>
