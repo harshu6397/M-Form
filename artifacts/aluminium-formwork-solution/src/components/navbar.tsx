@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
-import { Menu, X, HardHat } from "lucide-react";
+import mformLogo from "@assets/Logo_Redefinning_Excellence_-_MForm_1784360404955.jpeg";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -26,18 +25,18 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-md py-2"
-          : "bg-transparent py-3"
+          ? "bg-background/95 backdrop-blur-md shadow-md py-1"
+          : "bg-black/40 backdrop-blur-sm py-1"
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#home" className="flex items-center gap-3 z-50">
-          <div className={`p-1.5 bg-secondary text-secondary-foreground flex items-center justify-center transition-colors`}>
-            <HardHat size={20} />
-          </div>
-          <span className={`font-display font-bold text-xl md:text-2xl tracking-wider uppercase ${isScrolled ? 'text-foreground' : 'text-white'}`}>
-            ALU<span className="text-secondary">FORM</span>
-          </span>
+        {/* Logo */}
+        <a href="#home" className="flex items-center z-50">
+          <img
+            src={mformLogo}
+            alt="M-FORM Aluminium Formwork – Redefining Excellence"
+            className="h-14 w-auto object-contain"
+          />
         </a>
 
         {/* Desktop Nav */}
@@ -55,7 +54,7 @@ export function Navbar() {
           ))}
           <a
             href="#contact"
-            className="bg-secondary text-secondary-foreground px-6 py-3 font-display font-bold uppercase tracking-wider hover:bg-secondary/90 transition-colors"
+            className="bg-secondary text-secondary-foreground px-6 py-2.5 font-display font-bold uppercase tracking-wider hover:bg-secondary/90 transition-colors text-sm"
           >
             Get a Quote
           </a>
@@ -63,16 +62,20 @@ export function Navbar() {
 
         {/* Mobile Nav Toggle */}
         <button
-          className={`md:hidden z-50 ${isScrolled || isMobileMenuOpen ? 'text-foreground' : 'text-white'}`}
+          className={`md:hidden z-50 p-2 ${isScrolled || isMobileMenuOpen ? "text-foreground" : "text-white"}`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          <span className="block w-6 h-0.5 bg-current mb-1.5 transition-all" style={{ transform: isMobileMenuOpen ? "rotate(45deg) translateY(8px)" : "none" }} />
+          <span className="block w-6 h-0.5 bg-current mb-1.5 transition-all" style={{ opacity: isMobileMenuOpen ? 0 : 1 }} />
+          <span className="block w-6 h-0.5 bg-current transition-all" style={{ transform: isMobileMenuOpen ? "rotate(-45deg) translateY(-8px)" : "none" }} />
         </button>
       </div>
 
       {/* Mobile Nav Menu */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-40 flex flex-col items-center justify-center gap-8">
+          <img src={mformLogo} alt="M-FORM" className="h-16 w-auto object-contain mb-4" />
           {navLinks.map((link) => (
             <a
               key={link.name}
