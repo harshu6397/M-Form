@@ -6,9 +6,10 @@ import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { Navbar } from './components/navbar';
 import { Hero } from './components/hero';
 import { About } from './components/about';
+import { Services } from './components/services';
+import { Projects } from './components/projects';
 import { Clients } from './components/clients';
 import { Leadership } from './components/leadership';
-import { Projects } from './components/projects';
 import { Contact } from './components/contact';
 import { Footer } from './components/footer';
 
@@ -20,9 +21,10 @@ function Home() {
       <Navbar />
       <Hero />
       <About />
+      <Services />
+      <Projects />
       <Clients />
       <Leadership />
-      <Projects />
       <Contact />
       <Footer />
     </div>

@@ -1,28 +1,28 @@
 import { motion } from "framer-motion";
-import { Ruler, Timer, ShieldCheck, Factory } from "lucide-react";
+import { Lightbulb, Sparkles, Users, Trophy } from "lucide-react";
 import aboutTextureImage from "@assets/generated_images/about-texture-v2.jpg";
 
 export function About() {
-  const features = [
+  const reasons = [
     {
-      icon: <Timer size={32} />,
-      title: "Rapid Cycle Times",
-      description: "Our monolithic pouring systems drastically reduce floor-to-floor cycle times, accelerating your project timeline.",
+      icon: <Lightbulb size={32} />,
+      title: "Fresh Minds, Creative Solutions",
+      description: "We bring innovative thinking and creative problem-solving to every formwork challenge, ensuring each project benefits from forward-looking engineering.",
     },
     {
-      icon: <Ruler size={32} />,
-      title: "Dimensional Accuracy",
-      description: "Precision-engineered panels guarantee exact structural dimensions, eliminating the need for extensive plastering.",
+      icon: <Sparkles size={32} />,
+      title: "Innovation Always Welcome",
+      description: "We embrace fresh perspectives and continuously evolve our approach, staying ahead of industry advancements to deliver cutting-edge solutions.",
     },
     {
-      icon: <ShieldCheck size={32} />,
-      title: "High Durability",
-      description: "Constructed with structural-grade aluminium alloy, our panels withstand hundreds of reuses without deformation.",
+      icon: <Users size={32} />,
+      title: "Client-Centred Approach",
+      description: "Your project goals drive everything we do. We partner closely with builders, developers, and government authorities to align our solutions with your vision.",
     },
     {
-      icon: <Factory size={32} />,
-      title: "Complete Manufacturing",
-      description: "End-to-end control from design and extrusion to final assembly, ensuring uncompromising quality control.",
+      icon: <Trophy size={32} />,
+      title: "Excellence in Every Project",
+      description: "We are committed to delivering our highest standards of quality, precision, and efficiency on every project — every single time.",
     },
   ];
 
@@ -39,30 +39,30 @@ export function About() {
           >
             <div className="flex items-center gap-4 mb-6">
               <div className="h-[2px] w-12 bg-secondary" />
-              <h2 className="text-secondary font-display font-bold tracking-widest uppercase">The ALUFORM Standard</h2>
+              <h2 className="text-secondary font-display font-bold tracking-widest uppercase">Why Choose M-FORM</h2>
             </div>
             
             <h3 className="text-4xl md:text-5xl font-display font-bold text-foreground uppercase leading-tight mb-8">
-              Engineered for the demands of modern construction.
+              India's fastest-growing aluminium formwork solution.
             </h3>
             
             <div className="space-y-6 text-muted-foreground text-lg mb-12">
               <p>
-                Since 2008, ALUFORM has redefined the standards of concrete construction. We don't just supply formwork; we deliver comprehensive structural solutions designed to optimize workflow, enhance safety, and drive down overall project costs.
+                M-FORM is the flagship aluminium formwork solution from a multidisciplinary organisation that has established enormous goodwill and achieved the fastest growth in the aluminium formwork sector among reputed builders, developers, and government authorities across India — backed by a proven track record of successful project deliveries.
               </p>
               <p>
-                Our proprietary aluminium formwork systems allow for the simultaneous casting of walls, columns, slabs, and staircases. This monolithic approach creates structures of unparalleled strength while delivering a smooth, high-quality finish straight off the form.
+                Our production unit in Annaram, Hyderabad, and our corporate office in Kukatpally, Hyderabad, are fully equipped to serve all project types — whether monolithic or vertically repetitive — enabling faster construction cycles and superior structural quality.
               </p>
             </div>
             
             <div className="grid sm:grid-cols-2 gap-8">
-              {features.map((feature, index) => (
+              {reasons.map((reason, index) => (
                 <div key={index} className="group">
                   <div className="text-secondary mb-4 group-hover:scale-110 transition-transform origin-left">
-                    {feature.icon}
+                    {reason.icon}
                   </div>
-                  <h4 className="font-display font-bold text-foreground uppercase mb-2">{feature.title}</h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
+                  <h4 className="font-display font-bold text-foreground uppercase mb-2">{reason.title}</h4>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{reason.description}</p>
                 </div>
               ))}
             </div>
@@ -77,15 +77,14 @@ export function About() {
           >
             <img
               src={aboutTextureImage}
-              alt="Raw concrete and aluminium texture"
+              alt="Aluminium formwork panel texture"
               className="absolute inset-0 w-full h-full object-cover border-l-8 border-secondary grayscale hover:grayscale-0 transition-all duration-700"
             />
-            {/* Structural overlay grid */}
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
             
             <div className="absolute -bottom-8 -left-8 bg-primary text-primary-foreground p-8 max-w-xs shadow-2xl">
-              <div className="text-6xl font-display font-bold text-secondary mb-2">250+</div>
-              <div className="font-display uppercase tracking-wider text-sm font-bold">Projects Delivered Worldwide</div>
+              <div className="text-6xl font-display font-bold text-secondary mb-2">14+</div>
+              <div className="font-display uppercase tracking-wider text-sm font-bold">Landmark Projects Delivered Across India</div>
             </div>
           </motion.div>
 
