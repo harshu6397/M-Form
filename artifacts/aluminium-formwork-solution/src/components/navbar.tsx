@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mformLogo from "@assets/generated_images/mform-logo-v2.png";
+import mformLogo from "@assets/generated_images/mform-logo-real-transparent.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
