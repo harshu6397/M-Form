@@ -1,12 +1,24 @@
 import { motion } from "framer-motion";
-import { MapPin, Clock, Mail, Send, Building2, Factory } from "lucide-react";
+import { MapPin, Clock, Mail, Phone, Send, Building2, Factory } from "lucide-react";
 import { useState } from "react";
 
 export function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [form, setForm] = useState({
+    name: "", company: "", email: "", phone: "", message: "",
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`Quote Request from ${form.name} — ${form.company}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nProject Details:\n${form.message}`
+    );
+    window.location.href = `mailto:msales@mformindia.org?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
     setTimeout(() => setIsSubmitted(false), 3000);
   };
@@ -71,6 +83,19 @@ export function Contact() {
               </div>
             </div>
 
+            {/* Phone */}
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-muted border border-border text-secondary shrink-0">
+                <Phone size={20} />
+              </div>
+              <div>
+                <h4 className="font-display font-bold text-foreground uppercase text-sm mb-1">Phone</h4>
+                <a href="tel:+918384086161" className="text-muted-foreground text-sm hover:text-secondary transition-colors">
+                  +91 83840 86161
+                </a>
+              </div>
+            </div>
+
             {/* Email */}
             <div className="flex items-start gap-4">
               <div className="p-3 bg-muted border border-border text-secondary shrink-0">
@@ -124,7 +149,11 @@ export function Contact() {
           >
             <div className="absolute top-0 left-0 w-full h-1 bg-secondary" />
 
-            <h4 className="text-xl font-display font-bold text-foreground uppercase mb-6">Request a Quote</h4>
+            <h4 className="text-xl font-display font-bold text-foreground uppercase mb-2">Request a Quote</h4>
+            <p className="text-muted-foreground text-xs mb-6">
+              Submitting will open your email client addressed to{" "}
+              <span className="text-secondary">msales@mformindia.org</span> with your details pre-filled.
+            </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
@@ -133,6 +162,8 @@ export function Contact() {
                   <input
                     id="name"
                     required
+                    value={form.name}
+                    onChange={handleChange}
                     className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground text-sm"
                     placeholder="Your name"
                   />
@@ -142,6 +173,8 @@ export function Contact() {
                   <input
                     id="company"
                     required
+                    value={form.company}
+                    onChange={handleChange}
                     className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground text-sm"
                     placeholder="Your company"
                   />
@@ -154,6 +187,8 @@ export function Contact() {
                   id="email"
                   type="email"
                   required
+                  value={form.email}
+                  onChange={handleChange}
                   className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground text-sm"
                   placeholder="you@company.com"
                 />
@@ -164,6 +199,8 @@ export function Contact() {
                 <input
                   id="phone"
                   type="tel"
+                  value={form.phone}
+                  onChange={handleChange}
                   className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground text-sm"
                   placeholder="+91 XXXXX XXXXX"
                 />
@@ -175,6 +212,8 @@ export function Contact() {
                   id="message"
                   required
                   rows={4}
+                  value={form.message}
+                  onChange={handleChange}
                   className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground resize-none text-sm"
                   placeholder="Tell us about your project — type, scale, location, and timeline..."
                 ></textarea>
@@ -185,7 +224,7 @@ export function Contact() {
                 disabled={isSubmitted}
                 className="w-full bg-primary text-primary-foreground py-4 font-display font-bold uppercase tracking-wider hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 text-sm"
               >
-                {isSubmitted ? "Message Sent ✓" : <>Submit Request <Send size={16} /></>}
+                {isSubmitted ? "Opening email client ✓" : <>Submit Request <Send size={16} /></>}
               </button>
             </form>
           </motion.div>
