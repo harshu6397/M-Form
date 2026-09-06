@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Clock, Mail, Phone, Send, Building2, Factory } from "lucide-react";
+import { Clock, Mail, Phone, Send, Factory } from "lucide-react";
 import { useState } from "react";
 
 export function Contact() {
@@ -68,21 +68,6 @@ export function Contact() {
               </div>
             </div>
 
-            {/* Corporate Office */}
-            <div className="flex items-start gap-4">
-              <div className="p-3 bg-muted border border-border text-secondary shrink-0">
-                <Building2 size={20} />
-              </div>
-              <div>
-                <h4 className="font-display font-bold text-foreground uppercase text-sm mb-1">Corporate Office</h4>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  406, 4th Floor, Sri Sai Niketan Apartments<br />
-                  A.S. Raju Nagar, Near KPHB Metro Station<br />
-                  Kukatpally, Hyderabad, Telangana — 500 072
-                </p>
-              </div>
-            </div>
-
             {/* Phone */}
             <div className="flex items-start gap-4">
               <div className="p-3 bg-muted border border-border text-secondary shrink-0">
@@ -119,23 +104,6 @@ export function Contact() {
                 <p className="text-muted-foreground text-sm">Monday – Saturday: 9:00 AM – 6:00 PM</p>
                 <p className="text-secondary text-xs font-display font-bold uppercase tracking-wider mt-1">24 / 7 Support Available</p>
               </div>
-            </div>
-
-            {/* Map embed */}
-            <div className="border border-border overflow-hidden">
-              <div className="flex items-center gap-2 px-4 py-2 bg-muted border-b border-border">
-                <MapPin size={14} className="text-secondary" />
-                <span className="text-xs font-display font-bold uppercase tracking-wider text-muted-foreground">Corporate Office — Kukatpally, Hyderabad</span>
-              </div>
-              <iframe
-                title="M-FORM Corporate Office"
-                src="https://maps.google.com/maps?q=AS+Raju+Nagar+KPHB+Metro+Kukatpally+Hyderabad+Telangana&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="220"
-                style={{ border: 0, display: "block" }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
             </div>
           </motion.div>
 

@@ -59,7 +59,6 @@ export function About() {
 
             <div className="flex flex-wrap gap-3 text-xs font-display font-bold uppercase tracking-wider">
               <span className="px-3 py-1.5 border border-secondary/40 text-secondary">Production Unit — Annaram, Hyderabad</span>
-              <span className="px-3 py-1.5 border border-border text-muted-foreground">Corporate Office — Kukatpally, Hyderabad</span>
             </div>
           </motion.div>
 

@@ -1,4 +1,4 @@
-import mformLogo from "@assets/generated_images/mform-logo-real-transparent.png";
+import mformLogo from "@assets/generated_images/mform-logo-current-transparent.png";
 
 export function Footer() {
   return (
@@ -7,11 +7,11 @@ export function Footer() {
         <div className="grid md:grid-cols-3 gap-8 mb-6">
 
           <div className="col-span-1 md:col-span-2">
-            <a href="#home" className="inline-block mb-5">
+            <a href="#home" className="inline-block mb-5 bg-white/95 px-3 py-2">
               <img
                 src={mformLogo}
                 alt="M-FORM Aluminium Formwork"
-                className="h-12 w-auto object-contain brightness-[.85]"
+                className="h-12 w-auto object-contain"
               />
             </a>
             <p className="text-gray-400 max-w-sm text-sm mb-4">
@@ -19,10 +19,7 @@ export function Footer() {
             </p>
             <div className="flex flex-wrap gap-3">
               <span className="text-xs font-display uppercase tracking-wider text-gray-500 border border-white/10 px-3 py-1">
-                Production — Annaram, Hyderabad
-              </span>
-              <span className="text-xs font-display uppercase tracking-wider text-gray-500 border border-white/10 px-3 py-1">
-                Office — Kukatpally, Hyderabad
+                Production Unit — Annaram, Hyderabad
               </span>
             </div>
           </div>

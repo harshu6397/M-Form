@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { HardHat, BookOpen, Cpu } from "lucide-react";
-import siteImg1 from "@assets/generated_images/service-onsite.jpg";
-import siteImg2 from "@assets/generated_images/service-training.jpg";
+import siteImg1 from "@assets/generated_images/service-onsite-unbranded.jpg";
+import siteImg2 from "@assets/generated_images/service-training-unbranded.jpg";
 import siteImg3 from "@assets/generated_images/service-technical.jpg";
 
 const services = [

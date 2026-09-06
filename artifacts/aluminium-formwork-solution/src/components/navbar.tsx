@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mformLogo from "@assets/generated_images/mform-logo-real-transparent.png";
+import mformLogo from "@assets/generated_images/mform-logo-current-transparent.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,11 +30,11 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#home" className="flex items-center z-50">
+        <a href="#home" className="flex items-center z-50 bg-white/95 px-2 py-1">
           <img
             src={mformLogo}
             alt="M-FORM Aluminium Formwork"
-            className="h-12 w-auto object-contain"
+            className="h-11 w-auto object-contain"
           />
         </a>
 
@@ -74,7 +74,9 @@ export function Navbar() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-40 flex flex-col items-center justify-center gap-8">
-          <img src={mformLogo} alt="M-FORM" className="h-16 w-auto object-contain mb-4" />
+          <div className="bg-white px-3 py-2 mb-4">
+            <img src={mformLogo} alt="M-FORM" className="h-16 w-auto object-contain" />
+          </div>
           {navLinks.map((link) => (
             <a
               key={link.name}

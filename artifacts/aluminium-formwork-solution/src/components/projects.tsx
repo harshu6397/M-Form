@@ -19,12 +19,12 @@ import smallImg11 from "@assets/projects12_1784363875718.jpg";
 type Category = "Residential" | "Affordable Housing" | "Commercial" | "Institutional" | "Infrastructure" | "Government Housing";
 
 const categoryBadge: Record<Category, string> = {
-  "Residential":        "bg-blue-600/80 text-blue-100",
-  "Affordable Housing": "bg-emerald-600/80 text-emerald-100",
-  "Commercial":         "bg-purple-600/80 text-purple-100",
-  "Institutional":      "bg-amber-600/80 text-amber-100",
-  "Infrastructure":     "bg-red-600/80 text-red-100",
-  "Government Housing": "bg-teal-600/80 text-teal-100",
+  "Residential":        "bg-blue-600/90 text-blue-50",
+  "Affordable Housing": "bg-sky-700/90 text-sky-50",
+  "Commercial":         "bg-indigo-700/90 text-indigo-50",
+  "Institutional":      "bg-blue-800/90 text-blue-50",
+  "Infrastructure":     "bg-slate-700/90 text-slate-50",
+  "Government Housing": "bg-cyan-800/90 text-cyan-50",
 };
 
 const featuredProjects: { title: string; location: string; category: Category; image: string; client?: string }[] = [
