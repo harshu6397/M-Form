@@ -25,16 +25,16 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-md py-1"
-          : "bg-black/30 backdrop-blur-sm py-1"
+          ? "bg-white shadow-md py-1"
+          : "bg-white py-1"
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#home" className="flex items-center z-50 bg-white/95 px-2 py-1">
+        <a href="#home" className="flex items-center z-50 bg-white px-2 py-1">
           <img
             src={mformLogo}
             alt="M-FORM Aluminium Formwork"
-            className="h-11 w-auto object-contain"
+            className="h-[49px] w-auto object-contain"
           />
         </a>
 
@@ -44,9 +44,7 @@ export function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className={`font-medium tracking-wide uppercase text-sm hover:text-secondary transition-colors ${
-                isScrolled ? "text-foreground/80" : "text-white/90"
-              }`}
+              className="font-medium tracking-wide uppercase text-sm text-foreground/80 hover:text-secondary transition-colors"
             >
               {link.name}
             </a>
@@ -61,7 +59,7 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className={`md:hidden z-50 p-2 ${isScrolled || isMobileMenuOpen ? "text-foreground" : "text-white"}`}
+          className="md:hidden z-50 p-2 text-foreground"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
         >
