@@ -40,7 +40,7 @@ export function Footer() {
 
         <div className="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-gray-500 text-xs">
-            &copy; {new Date().getFullYear()} M-FORM — MFCC Aluminium Formwork Solution. All rights reserved.
+            &copy; {new Date().getFullYear()} M-FORM Aluminium Formwork Solution. All rights reserved.
           </p>
           <div className="text-gray-500 text-xs flex items-center gap-4">
             <span>msales@mformindia.org</span>

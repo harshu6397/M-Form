@@ -53,7 +53,7 @@ export function About() {
                 M-FORM is the flagship aluminium formwork solution from a multidisciplinary organisation that has established enormous goodwill — and achieved the fastest growth in the sector — among reputed builders, developers, and government authorities across India, backed by a proven track record of successful deliveries.
               </p>
               <p className="text-sm border-l-2 border-secondary/40 pl-4">
-                Established in 2019 with its headquarters in New Delhi, MFCC has evolved into a multidimensional organisation offering path-breaking solutions for the construction industry of India and its neighbouring countries.
+                Established in 2019, M-FORM has evolved into a multidimensional organisation offering path-breaking solutions for the construction industry of India and its neighbouring countries.
               </p>
             </div>
 
