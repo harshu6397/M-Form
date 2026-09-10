@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { Scale, Calculator, Users } from "lucide-react";
 
 const directors = [
-  { name: "Mr. Anil Jha",         title: "Director",                    initials: "AJ" },
-  { name: "Mr. Jitender Dass",    title: "Co-Director",                 initials: "JD" },
+  { name: "Mr. Anil Jha Bhardwaj", title: "Head — Operations",           initials: "AJ" },
+  { name: "Mr. Jitender Dass",     title: "Director",                    initials: "JD" },
   { name: "Mr. Pravin K L Karna", title: "Head — Finance & Accounts",   initials: "PK" },
   { name: "Ms. Upasna Raj",       title: "Head — Project & Planning",   initials: "UR" },
   { name: "Mr. Ravinder Kumar",   title: "Head — Production Planning",  initials: "RK" },
