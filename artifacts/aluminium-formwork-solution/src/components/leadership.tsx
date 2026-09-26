@@ -11,7 +11,6 @@ const directors = [
   { name: "Mr. Anil Jha Bhardwaj", title: "Head — Operations",           initials: "AJ", image: anilPortrait },
   { name: "Ms. Upasna Raj",        title: "Head — Project & Planning",   initials: "UR" },
   { name: "Mr. Ravinder Kumar",    title: "Head — Production Planning",  initials: "RK", image: ravinderPortrait },
-  { name: "Mr. Arun Paul",         title: "Senior Technical Executive",  initials: "AP" },
 ];
 
 const consultancy = [
