@@ -3,13 +3,14 @@ import { Scale, Calculator, Users } from "lucide-react";
 import jitenderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_1790416382942.jpeg";
 import pravinPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_1790416501184.jpeg";
 import anilPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_(1)_1790416516158.jpeg";
+import ravinderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_(1)_1790417010918.jpeg";
 
 const directors = [
   { name: "Mr. Jitender Dass",     title: "Director",                    initials: "JD", image: jitenderPortrait },
   { name: "Mr. Pravin Karna",      title: "Head — Finance & Accounts",   initials: "PK", image: pravinPortrait },
   { name: "Mr. Anil Jha Bhardwaj", title: "Head — Operations",           initials: "AJ", image: anilPortrait },
   { name: "Ms. Upasna Raj",        title: "Head — Project & Planning",   initials: "UR" },
-  { name: "Mr. Ravinder Kumar",    title: "Head — Production Planning",  initials: "RK" },
+  { name: "Mr. Ravinder Kumar",    title: "Head — Production Planning",  initials: "RK", image: ravinderPortrait },
   { name: "Mr. Arun Paul",         title: "Senior Technical Executive",  initials: "AP" },
 ];
 
