@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Scale, Calculator, Users } from "lucide-react";
-import jitenderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_1790416382942.jpeg";
+import jitenderPortrait from "@assets/WhatsApp_Image_2026-09-26_at_7.12.20_PM_1790432252419.jpeg";
 import pravinPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_1790416501184.jpeg";
 import anilPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_(1)_1790416516158.jpeg";
 import ravinderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_(1)_1790417010918.jpeg";
