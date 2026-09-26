@@ -4,7 +4,7 @@ import jitenderPortrait from "@assets/WhatsApp_Image_2026-09-26_at_7.12.20_PM_17
 import pravinPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_1790416501184.jpeg";
 import anilPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_(1)_1790416516158.jpeg";
 import ravinderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_(1)_1790417010918.jpeg";
-import upasnaPortrait from "@assets/WhatsApp_Image_2026-09-26_at_5.17.24_PM_1790427671155.jpeg";
+import upasnaPortrait from "@assets/WhatsApp_Image_2026-09-26_at_5.17.25_PM_1790432381355.jpeg";
 
 const directors = [
   { name: "Mr. Jitender Dass",     title: "Director",                    initials: "JD", image: jitenderPortrait },
