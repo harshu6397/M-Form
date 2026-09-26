@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
 import { Scale, Calculator, Users } from "lucide-react";
+import jitenderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_1790416382942.jpeg";
+import pravinPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_1790416501184.jpeg";
+import anilPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_(1)_1790416516158.jpeg";
 
 const directors = [
-  { name: "Mr. Jitender Dass",     title: "Director",                    initials: "JD" },
-  { name: "Mr. Pravin Karna",      title: "Head — Finance & Accounts",   initials: "PK" },
-  { name: "Mr. Anil Jha Bhardwaj", title: "Head — Operations",           initials: "AJ" },
+  { name: "Mr. Jitender Dass",     title: "Director",                    initials: "JD", image: jitenderPortrait },
+  { name: "Mr. Pravin Karna",      title: "Head — Finance & Accounts",   initials: "PK", image: pravinPortrait },
+  { name: "Mr. Anil Jha Bhardwaj", title: "Head — Operations",           initials: "AJ", image: anilPortrait },
   { name: "Ms. Upasna Raj",        title: "Head — Project & Planning",   initials: "UR" },
   { name: "Mr. Ravinder Kumar",    title: "Head — Production Planning",  initials: "RK" },
   { name: "Mr. Arun Paul",         title: "Senior Technical Executive",  initials: "AP" },
@@ -66,9 +69,17 @@ export function Leadership() {
               className="group"
             >
               <div className="bg-muted aspect-square mb-4 flex items-center justify-center border border-border group-hover:border-secondary transition-colors relative overflow-hidden">
-                <div className="text-6xl font-display font-bold text-foreground/10 group-hover:text-secondary/20 transition-colors select-none">
-                  {member.initials}
-                </div>
+                {member.image ? (
+                  <img
+                    src={member.image}
+                    alt={`Portrait of ${member.name}`}
+                    className="absolute inset-0 h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="text-6xl font-display font-bold text-foreground/10 group-hover:text-secondary/20 transition-colors select-none">
+                    {member.initials}
+                  </div>
+                )}
                 <div className="absolute top-3 left-3 w-3 h-3 border-t border-l border-muted-foreground/30" />
                 <div className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-muted-foreground/30" />
                 <div className="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
