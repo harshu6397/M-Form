@@ -1,4 +1,4 @@
-import mformLogo from "@assets/generated_images/mform-logo-current-transparent.png";
+import mformLogo from "@assets/generated_images/mform-logo-updated-cropped.png";
 
 export function Footer() {
   return (
@@ -11,7 +11,7 @@ export function Footer() {
               <img
                 src={mformLogo}
                 alt="M-FORM Aluminium Formwork"
-                className="h-12 w-auto object-contain"
+                className="h-[88px] w-auto object-contain"
               />
             </a>
             <p className="text-gray-400 max-w-sm text-sm mb-4">

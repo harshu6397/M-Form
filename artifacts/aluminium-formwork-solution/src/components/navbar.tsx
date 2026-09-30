@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mformLogo from "@assets/generated_images/mform-logo-navbar.png";
+import mformLogo from "@assets/generated_images/mform-logo-updated-cropped.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,12 +34,12 @@ export function Navbar() {
           <img
             src={mformLogo}
             alt="M-FORM Aluminium Formwork"
-            className="h-[72px] w-auto object-contain"
+            className="h-[80px] lg:h-[96px] w-auto object-contain"
           />
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -59,7 +59,7 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden z-50 p-2 text-foreground"
+          className="lg:hidden z-50 p-2 text-foreground"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -73,7 +73,7 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-40 flex flex-col items-center justify-center gap-8">
           <div className="bg-white px-3 py-2 mb-4">
-            <img src={mformLogo} alt="M-FORM" className="h-[72px] w-auto object-contain" />
+            <img src={mformLogo} alt="M-FORM" className="h-[88px] w-auto object-contain" />
           </div>
           {navLinks.map((link) => (
             <a

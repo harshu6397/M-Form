@@ -4,7 +4,7 @@ import jitenderPortrait from "@assets/WhatsApp_Image_2026-09-26_at_7.12.20_PM_17
 import pravinPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_1790416501184.jpeg";
 import anilPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_(1)_1790416516158.jpeg";
 import ravinderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_(1)_1790417010918.jpeg";
-import upasnaPortrait from "@assets/WhatsApp_Image_2026-09-26_at_5.17.25_PM_1790432381355.jpeg";
+import upasnaPortrait from "@assets/upasna_raj_m-form_photo_1790782876716.jpeg";
 
 const directors = [
   { name: "Mr. Jitender Dass",     title: "Director",                    initials: "JD", image: jitenderPortrait },
@@ -69,12 +69,12 @@ export function Leadership() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group"
             >
-              <div className="bg-muted aspect-square mb-4 flex items-center justify-center border border-border group-hover:border-secondary transition-colors relative overflow-hidden">
+              <div className="bg-muted aspect-[3/4] mb-4 flex items-center justify-center border border-border group-hover:border-secondary transition-colors relative overflow-hidden">
                 {member.image ? (
                   <img
                     src={member.image}
                     alt={`Portrait of ${member.name}`}
-                    className="absolute inset-0 h-full w-full object-cover object-top"
+                    className="absolute inset-0 h-full w-full object-cover object-center"
                   />
                 ) : (
                   <div className="text-6xl font-display font-bold text-foreground/10 group-hover:text-secondary/20 transition-colors select-none">

@@ -102,7 +102,6 @@ export function Contact() {
               <div>
                 <h4 className="font-display font-bold text-foreground uppercase text-sm mb-1">Working Hours</h4>
                 <p className="text-muted-foreground text-sm">Monday – Saturday: 9:00 AM – 6:00 PM</p>
-                <p className="text-secondary text-xs font-display font-bold uppercase tracking-wider mt-1">24 / 7 Support Available</p>
               </div>
             </div>
           </motion.div>
