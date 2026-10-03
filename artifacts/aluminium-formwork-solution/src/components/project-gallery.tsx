@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export type ProjectPhoto = { src: string; description: string };
+export type ProjectPhoto = { src: string; description: string; position?: string };
 
 export function ProjectGallery({ title, photos }: { title: string; photos: ProjectPhoto[] }) {
   const [active, setActive] = useState(0);
@@ -10,7 +10,7 @@ export function ProjectGallery({ title, photos }: { title: string; photos: Proje
 
   return (
     <div
-      className="relative h-[280px] overflow-hidden bg-primary mb-3"
+      className="relative aspect-[4/3] w-full overflow-hidden bg-primary mb-3"
       role="region"
       aria-label={`${title} project photos`}
       aria-roledescription="carousel"
@@ -33,7 +33,8 @@ export function ProjectGallery({ title, photos }: { title: string; photos: Proje
       <img
         src={photos[active].src}
         alt={`${title} — ${photos[active].description}`}
-        className="h-full w-full object-contain"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: photos[active].position ?? "center" }}
         loading="lazy"
         decoding="async"
       />

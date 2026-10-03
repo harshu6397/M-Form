@@ -36,12 +36,12 @@ const categoryBadge: Record<Category, string> = {
 
 const lloydsPhotos: ProjectPhoto[] = [
   { src: lloydsCover, description: "Exterior aluminium formwork installation" },
-  { src: lloydsWide, description: "Wide view of the building formwork" },
-  { src: lloydsTeam, description: "Site team installing panels and reinforcement" },
+  { src: lloydsWide, description: "Wide view of the building formwork", position: "35% center" },
+  { src: lloydsTeam, description: "Site team installing panels and reinforcement", position: "center 30%" },
   { src: lloydsSlab, description: "Slab reinforcement and surrounding site" },
   { src: lloydsDetail, description: "Slab-edge formwork and reinforcement detail" },
-  { src: lloydsFacade, description: "Facade panels and working platforms" },
-  { src: lloydsFacadeDetail, description: "Close view of the facade formwork" },
+  { src: lloydsFacade, description: "Facade panels and working platforms", position: "center 45%" },
+  { src: lloydsFacadeDetail, description: "Close view of the facade formwork", position: "center 48%" },
 ];
 
 const featuredProjects: { title: string; location: string; category: Category; image: string; client?: string; photos?: ProjectPhoto[] }[] = [
@@ -104,7 +104,7 @@ export function Projects() {
               {project.photos ? (
                 <ProjectGallery title={project.title} photos={project.photos} />
               ) : (
-              <div className="relative h-[280px] overflow-hidden bg-black mb-3">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-black mb-3">
                 <img
                   src={project.image}
                   alt={project.title}
