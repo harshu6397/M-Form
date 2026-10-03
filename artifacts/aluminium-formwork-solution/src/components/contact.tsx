@@ -59,11 +59,11 @@ export function Contact() {
                 <Factory size={20} />
               </div>
               <div>
-                <h4 className="font-display font-bold text-foreground uppercase text-sm mb-1">Production Unit</h4>
+                <h4 className="font-display font-bold text-foreground uppercase text-sm mb-1">Address :</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Survey No. 252/E, Khata No. 181, Industrial Plot<br />
-                  Annaram Village, Gummadidala Mandal<br />
-                  Sangareddy District, Telangana — 500 043
+                  Survey No.252/E, Khata No-181<br />
+                  Industrial Plot, Annaram,<br />
+                  Sangareddy District, Hyderabad, Telangana -- 500043
                 </p>
               </div>
             </div>
