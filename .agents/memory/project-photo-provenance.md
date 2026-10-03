@@ -27,13 +27,19 @@ The user supplied two villa-construction photos on 2026-10-03 to add ORGANO DAMA
 
 **How to apply:** Keep these photos associated with ORGANO DAMARAGIDA; the user has not supplied a client name or a broader city/state location.
 
+The user supplied a construction-site photo on 2026-10-03 for Brahmacorp Business Park.
+
+**Why:** The user identified the project represented by the photo.
+
+**How to apply:** Use this photo for the existing Brahmacorp Business Park entry rather than creating a duplicate project.
+
 ## Consistent image presentation
 
-Keep two high-quality photos per featured project carousel, prioritizing clarity and usable resolution over including every supplied photo.
+Use one clear, broad photograph per project, with a simple spacious layout rather than carousels or a cramped collage-style grid.
 
-**Why:** After seeing the enhanced galleries, the user said the photos still did not look picture-perfect and asked to "reduce the quantity to 2 but maintain quality."
+**Why:** The user superseded the earlier two-photo carousel request, asking to "remove this collage" and return to "one photo nice resolution and broader view" that looked "neat and clean."
 
-**How to apply:** Curate each featured gallery to two strong photos; preserve the unused source assets without displaying them. Do not add weaker shots just to increase the count.
+**How to apply:** Select one strong photo per project and preserve the unused source assets without displaying them. Do not reintroduce multi-photo galleries or dense four-column thumbnail rows unless the user asks.
 
 Use consistent, filled responsive frames for mixed-orientation project photos, with individual crops focused on the building and formwork rather than empty borders around the full originals.
 

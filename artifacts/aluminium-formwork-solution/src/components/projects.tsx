@@ -1,15 +1,11 @@
 import { motion } from "framer-motion";
-import { ProjectGallery, type ProjectPhoto } from "./project-gallery";
 // Featured projects
+import brahmacorpExterior from "@assets/enhanced-projects/brahmacorp-business-park/exterior.jpg";
 import organoExterior from "@assets/enhanced-projects/organo-damaragida/villa-exterior.jpg";
-import organoFormwork from "@assets/enhanced-projects/organo-damaragida/formwork-view.jpg";
 import googleCover from "@assets/enhanced-projects/google-campus/campus-cover.jpg";
-import googleExterior from "@assets/enhanced-projects/google-campus/campus-exterior.jpg";
 import prestigeFacade from "@assets/enhanced-projects/prestige-park-grove/tower-facade.jpg";
-import prestigeGarden from "@assets/enhanced-projects/prestige-park-grove/tower-garden-view.jpg";
 import lloydsCover from "@assets/enhanced-projects/lloyds/exterior-cover.jpg";
-import lloydsTeam from "@assets/enhanced-projects/lloyds/installation-team.jpg";
-// Small cards — user-uploaded project photos (one per project)
+// Other projects — one supplied photo per project
 import smallImg1  from "@assets/projects_1784363875721.jpg";
 import smallImg2  from "@assets/projects2_1784363875721.jpg";
 import smallImg3  from "@assets/projects3_1784363875721.jpg";
@@ -17,12 +13,12 @@ import smallImg4  from "@assets/projects4_1784363875720.jpg";
 import smallImg5  from "@assets/projects5_1784363875720.jpg";
 import smallImg6  from "@assets/projects6_1784363875720.jpg";
 import smallImg7  from "@assets/projects8_1784363875720.jpg";
-import smallImg8  from "@assets/projectss9_1784363875719.jpg";
 import smallImg9  from "@assets/projects10_1784363875719.jpg";
 import smallImg10 from "@assets/projects11_1784363875719.jpg";
 import smallImg11 from "@assets/projects12_1784363875718.jpg";
 
 type Category = "Residential" | "Affordable Housing" | "Commercial" | "Institutional" | "Infrastructure" | "Government Housing";
+type Project = { title: string; location: string; category: Category; image: string; position?: string; client?: string };
 
 const categoryBadge: Record<Category, string> = {
   "Residential":        "bg-blue-600/90 text-blue-50",
@@ -33,34 +29,15 @@ const categoryBadge: Record<Category, string> = {
   "Government Housing": "bg-cyan-800/90 text-cyan-50",
 };
 
-const organoPhotos: ProjectPhoto[] = [
-  { src: organoExterior, description: "Concrete villa exteriors under construction", position: "25% center" },
-  { src: organoFormwork, description: "Villa construction with aluminium formwork and reinforcement", position: "center 65%" },
+const featuredProjects: Project[] = [
+  { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeFacade, position: "center top" },
+  { title: "LLOYDS", location: "Bangalore, Karnataka", category: "Residential", image: lloydsCover, client: "Lloyeds Realty Developers Ltd" },
+  { title: "Google Campus", location: "Hyderabad, Telangana", category: "Commercial", image: googleCover, position: "35% center" },
+  { title: "ORGANO DAMARAGIDA", location: "Damaragida", category: "Residential", image: organoExterior, position: "25% center" },
+  { title: "Brahmacorp Business Park", location: "Pune, Maharashtra", category: "Commercial", image: brahmacorpExterior },
 ];
 
-const googlePhotos: ProjectPhoto[] = [
-  { src: googleCover, description: "Wide view of the campus under construction", position: "35% center" },
-  { src: googleExterior, description: "Curved campus exterior and tower crane", position: "center 45%" },
-];
-
-const prestigePhotos: ProjectPhoto[] = [
-  { src: prestigeFacade, description: "High-rise facade and tower crane", position: "center top" },
-  { src: prestigeGarden, description: "Tower and formwork viewed from the landscaped grounds", position: "center top" },
-];
-
-const lloydsPhotos: ProjectPhoto[] = [
-  { src: lloydsCover, description: "Exterior aluminium formwork installation" },
-  { src: lloydsTeam, description: "Site team installing panels and reinforcement", position: "center 30%" },
-];
-
-const featuredProjects: { title: string; location: string; category: Category; image: string; client?: string; photos?: ProjectPhoto[] }[] = [
-  { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeFacade, photos: prestigePhotos },
-  { title: "LLOYDS",        location: "Bangalore, Karnataka",       category: "Residential",        image: lloydsCover, client: "Lloyeds Realty Developers Ltd", photos: lloydsPhotos },
-  { title: "Google Campus", location: "Hyderabad, Telangana", category: "Commercial", image: googleCover, photos: googlePhotos },
-  { title: "ORGANO DAMARAGIDA", location: "Damaragida", category: "Residential", image: organoExterior, photos: organoPhotos },
-];
-
-const moreProjects: { title: string; location: string; category: Category; image: string }[] = [
+const moreProjects: Project[] = [
   { title: "New Kolkata Sangam",          location: "Serampore, West Bengal",     category: "Residential",        image: smallImg1  },
   { title: "Rubrick Tripura",             location: "Hyderabad, Telangana",       category: "Residential",        image: smallImg2  },
   { title: "Sublimis",                    location: "Greater Noida West, UP",     category: "Residential",        image: smallImg3  },
@@ -68,7 +45,6 @@ const moreProjects: { title: string; location: string; category: Category; image
   { title: "Fairfox EON Commercial Park", location: "Noida, UP",                  category: "Commercial",         image: smallImg5  },
   { title: "Siraspur Hospital — CPWD",    location: "Delhi",                      category: "Institutional",      image: smallImg6  },
   { title: "Royal Casa",                  location: "Coimbatore, Tamil Nadu",     category: "Institutional",      image: smallImg7  },
-  { title: "Brahmacorp Business Park",    location: "Pune, Maharashtra",          category: "Commercial",         image: smallImg8  },
   { title: "Laurus Synthesis R&D Centre", location: "Hyderabad, Telangana",      category: "Institutional",      image: smallImg9  },
   { title: "HL City Group Housing",       location: "Bahadurgarh, Haryana",       category: "Affordable Housing", image: smallImg10 },
   { title: "Retaining Wall — NHAI",       location: "Jodhpur, Rajasthan",         category: "Infrastructure",     image: smallImg11 },
@@ -100,33 +76,30 @@ export function Projects() {
           </p>
         </motion.div>
 
-        {/* Featured project galleries */}
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
-          {featuredProjects.map((project, index) => (
+        {/* One broad photograph per project */}
+        <div className="grid md:grid-cols-2 gap-x-8 gap-y-10">
+          {[...featuredProjects, ...moreProjects].map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
+              transition={{ duration: 0.5, delay: (index % 2) * 0.08 }}
               className="group cursor-default"
             >
-              {project.photos ? (
-                <ProjectGallery title={project.title} photos={project.photos} category={project.category} badgeClassName={categoryBadge[project.category]} />
-              ) : (
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-black mb-3">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted mb-4">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: project.position ?? "center" }}
+                  loading="lazy"
+                  decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute inset-0 ring-1 ring-inset ring-white/10 group-hover:ring-secondary/50 transition-colors pointer-events-none" />
                 <span className={`absolute top-3 left-3 text-[10px] font-display font-bold uppercase tracking-widest px-2 py-1 ${categoryBadge[project.category]}`}>
                   {project.category}
                 </span>
               </div>
-              )}
               <h4 className="text-xl font-display font-bold text-foreground uppercase mb-1 group-hover:text-secondary transition-colors">
                 {project.title}
               </h4>
@@ -134,38 +107,6 @@ export function Projects() {
               {project.client && (
                 <p className="text-muted-foreground/60 text-[10px] mt-0.5">{project.client}</p>
               )}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Remaining 11 — compact grid with individual project photos */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {moreProjects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: (index % 4) * 0.08 }}
-              className="group overflow-hidden border border-border hover:border-secondary/40 transition-colors duration-300 cursor-default"
-            >
-              <div className="relative h-32 overflow-hidden bg-black">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <span className={`absolute top-2 left-2 text-[9px] font-display font-bold uppercase tracking-wide px-1.5 py-0.5 ${categoryBadge[project.category]}`}>
-                  {project.category}
-                </span>
-              </div>
-              <div className="p-3 bg-card">
-                <h4 className="text-sm font-display font-bold text-foreground uppercase leading-snug mb-0.5 group-hover:text-secondary transition-colors">
-                  {project.title}
-                </h4>
-                <p className="text-muted-foreground text-[10px] uppercase tracking-wider">{project.location}</p>
-              </div>
             </motion.div>
           ))}
         </div>
