@@ -3,7 +3,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export type ProjectPhoto = { src: string; description: string; position?: string };
 
-export function ProjectGallery({ title, photos }: { title: string; photos: ProjectPhoto[] }) {
+export function ProjectGallery({ title, photos, category, badgeClassName }: {
+  title: string;
+  photos: ProjectPhoto[];
+  category: string;
+  badgeClassName: string;
+}) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<number | null>(null);
   const move = (direction: number) => setActive(index => (index + direction + photos.length) % photos.length);
@@ -38,8 +43,8 @@ export function ProjectGallery({ title, photos }: { title: string; photos: Proje
         loading="lazy"
         decoding="async"
       />
-      <span className="absolute top-3 left-3 bg-blue-600/90 text-blue-50 text-[10px] font-display font-bold uppercase tracking-widest px-2 py-1">
-        Residential
+      <span className={`absolute top-3 left-3 text-[10px] font-display font-bold uppercase tracking-widest px-2 py-1 ${badgeClassName}`}>
+        {category}
       </span>
       <button
         type="button"

@@ -1,1 +1,1 @@
-- [Project photography](project-photo-provenance.md) — LLOYDS photo attribution and consistent, filled responsive frames for mixed-orientation images.
+- [Project photography](project-photo-provenance.md) — user-confirmed project photo attribution and consistent, filled responsive frames for mixed-orientation images.

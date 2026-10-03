@@ -1,8 +1,14 @@
 import { motion } from "framer-motion";
 import { ProjectGallery, type ProjectPhoto } from "./project-gallery";
-// First 3 featured — original project images
-import project1Image from "@assets/generated_images/project-1.jpg";
-import project2Image from "@assets/generated_images/project-2.jpg";
+// Featured projects
+import googleCover from "@assets/google-campus/campus-cover.jpg";
+import googleExterior from "@assets/google-campus/campus-exterior.jpg";
+import googleFacade from "@assets/google-campus/curved-facade.jpg";
+import googleFormwork from "@assets/google-campus/circular-formwork.jpg";
+import prestigeCover from "@assets/prestige-park-grove/building-cover.jpg";
+import prestigeFacade from "@assets/prestige-park-grove/tower-facade.jpg";
+import prestigeTowers from "@assets/prestige-park-grove/twin-towers.jpg";
+import prestigeGarden from "@assets/prestige-park-grove/tower-garden-view.jpg";
 import lloydsCover from "@assets/lloyds/exterior-cover.jpg";
 import lloydsWide from "@assets/lloyds/exterior-wide.jpg";
 import lloydsTeam from "@assets/lloyds/installation-team.jpg";
@@ -34,6 +40,20 @@ const categoryBadge: Record<Category, string> = {
   "Government Housing": "bg-cyan-800/90 text-cyan-50",
 };
 
+const googlePhotos: ProjectPhoto[] = [
+  { src: googleCover, description: "Wide view of the campus under construction", position: "35% center" },
+  { src: googleExterior, description: "Curved campus exterior and tower crane", position: "center 45%" },
+  { src: googleFacade, description: "Cylindrical facade with circular openings", position: "center 55%" },
+  { src: googleFormwork, description: "Aluminium formwork for a circular opening", position: "center 58%" },
+];
+
+const prestigePhotos: ProjectPhoto[] = [
+  { src: prestigeCover, description: "Building construction and upper-level formwork", position: "65% center" },
+  { src: prestigeFacade, description: "High-rise facade and tower crane", position: "center top" },
+  { src: prestigeTowers, description: "Twin towers under construction" },
+  { src: prestigeGarden, description: "Tower and formwork viewed from the landscaped grounds", position: "center top" },
+];
+
 const lloydsPhotos: ProjectPhoto[] = [
   { src: lloydsCover, description: "Exterior aluminium formwork installation" },
   { src: lloydsWide, description: "Wide view of the building formwork", position: "35% center" },
@@ -45,9 +65,9 @@ const lloydsPhotos: ProjectPhoto[] = [
 ];
 
 const featuredProjects: { title: string; location: string; category: Category; image: string; client?: string; photos?: ProjectPhoto[] }[] = [
-  { title: "YIIRS Hostel",  location: "Khammam, Telangana",        category: "Institutional",      image: project2Image, client: "SRR Projects Pvt Ltd" },
+  { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeCover, photos: prestigePhotos },
   { title: "LLOYDS",        location: "Bangalore, Karnataka",       category: "Residential",        image: lloydsCover, client: "Lloyeds Realty Developers Ltd", photos: lloydsPhotos },
-  { title: "APTIDCO",       location: "Vijayawada, Andhra Pradesh", category: "Government Housing", image: project1Image, client: "Government of Andhra Pradesh" },
+  { title: "Google Campus", location: "Hyderabad, Telangana", category: "Commercial", image: googleCover, photos: googlePhotos },
 ];
 
 const moreProjects: { title: string; location: string; category: Category; image: string }[] = [
@@ -102,7 +122,7 @@ export function Projects() {
               className="group cursor-default"
             >
               {project.photos ? (
-                <ProjectGallery title={project.title} photos={project.photos} />
+                <ProjectGallery title={project.title} photos={project.photos} category={project.category} badgeClassName={categoryBadge[project.category]} />
               ) : (
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-black mb-3">
                 <img

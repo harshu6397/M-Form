@@ -9,6 +9,18 @@ The user confirmed that the seven construction-site photos supplied on 2026-10-0
 
 **How to apply:** Keep this supplied photo set associated with LLOYDS rather than redistributing it among other project entries.
 
+The user confirmed that the four tower-construction photos supplied on 2026-10-03 belong to Prestige Park Grove, Bangalore, and asked to replace the YIIRS Hostel showcase entry with that project.
+
+**Why:** The user supplied the project identity and replacement instruction.
+
+**How to apply:** Keep this photo set associated with Prestige Park Grove; do not restore the replaced hostel entry when updating project photography.
+
+The user identified the four campus-construction photos supplied on 2026-10-03 as Google Campus, Hyderabad, and asked to replace the APTIDCO showcase entry.
+
+**Why:** The user supplied the project identity and replacement instruction.
+
+**How to apply:** Keep these photos associated with Google Campus rather than the replaced government-housing project.
+
 ## Consistent image presentation
 
 Use consistent, filled responsive frames for mixed-orientation project photos, with individual crops focused on the building and formwork rather than empty borders around the full originals.
