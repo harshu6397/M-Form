@@ -7,11 +7,11 @@ import ravinderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_(1
 import upasnaPortrait from "@assets/upasna_raj_m-form_photo_1790782876716.jpeg";
 
 const directors = [
-  { name: "Mr. Jitender Dass",     title: "Director",                    initials: "JD", image: jitenderPortrait },
-  { name: "Mr. Pravin Karna",      title: "Head — Finance & Accounts",   initials: "PK", image: pravinPortrait },
-  { name: "Mr. Anil Jha Bhardwaj", title: "Head — Operations",           initials: "AJ", image: anilPortrait },
-  { name: "Ms. Upasna Raj",        title: "Head — Project & Planning",   initials: "UR", image: upasnaPortrait },
-  { name: "Mr. Ravinder Kumar",    title: "Head — Production Planning",  initials: "RK", image: ravinderPortrait },
+  { name: "Pravin Karna",      title: "Co-founder & Chairman",       initials: "PK", image: pravinPortrait },
+  { name: "Anil Jha Bhardwaj", title: "Co-founder & COO",            initials: "AJ", image: anilPortrait },
+  { name: "Jitender Dass",     title: "Director",                    initials: "JD", image: jitenderPortrait },
+  { name: "Upasna Raj",        title: "Head- Projects & Planning",   initials: "UR", image: upasnaPortrait },
+  { name: "Ravinder Kumar",    title: "Head - Production Planning",  initials: "RK", image: ravinderPortrait },
 ];
 
 const consultancy = [
