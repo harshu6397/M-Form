@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { ProjectGallery, type ProjectPhoto } from "./project-gallery";
 // Featured projects
+import organoExterior from "@assets/enhanced-projects/organo-damaragida/villa-exterior.jpg";
+import organoFormwork from "@assets/enhanced-projects/organo-damaragida/formwork-view.jpg";
 import googleCover from "@assets/enhanced-projects/google-campus/campus-cover.jpg";
 import googleExterior from "@assets/enhanced-projects/google-campus/campus-exterior.jpg";
 import prestigeFacade from "@assets/enhanced-projects/prestige-park-grove/tower-facade.jpg";
@@ -31,6 +33,11 @@ const categoryBadge: Record<Category, string> = {
   "Government Housing": "bg-cyan-800/90 text-cyan-50",
 };
 
+const organoPhotos: ProjectPhoto[] = [
+  { src: organoExterior, description: "Concrete villa exteriors under construction", position: "25% center" },
+  { src: organoFormwork, description: "Villa construction with aluminium formwork and reinforcement", position: "center 65%" },
+];
+
 const googlePhotos: ProjectPhoto[] = [
   { src: googleCover, description: "Wide view of the campus under construction", position: "35% center" },
   { src: googleExterior, description: "Curved campus exterior and tower crane", position: "center 45%" },
@@ -50,6 +57,7 @@ const featuredProjects: { title: string; location: string; category: Category; i
   { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeFacade, photos: prestigePhotos },
   { title: "LLOYDS",        location: "Bangalore, Karnataka",       category: "Residential",        image: lloydsCover, client: "Lloyeds Realty Developers Ltd", photos: lloydsPhotos },
   { title: "Google Campus", location: "Hyderabad, Telangana", category: "Commercial", image: googleCover, photos: googlePhotos },
+  { title: "ORGANO DAMARAGIDA", location: "Damaragida", category: "Residential", image: organoExterior, photos: organoPhotos },
 ];
 
 const moreProjects: { title: string; location: string; category: Category; image: string }[] = [
@@ -88,15 +96,15 @@ export function Projects() {
             </h3>
           </div>
           <p className="text-muted-foreground text-sm max-w-xs md:text-right">
-            14 landmark projects delivered across India — residential, commercial, institutional, and infrastructure.
+            {featuredProjects.length + moreProjects.length} landmark projects delivered across India — residential, commercial, institutional, and infrastructure.
           </p>
         </motion.div>
 
-        {/* Featured top 3 */}
-        <div className="grid lg:grid-cols-3 gap-5 mb-5">
+        {/* Featured project galleries */}
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
           {featuredProjects.map((project, index) => (
             <motion.div
-              key={index}
+              key={project.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

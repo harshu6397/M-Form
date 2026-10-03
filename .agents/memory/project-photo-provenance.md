@@ -21,6 +21,12 @@ The user identified the four campus-construction photos supplied on 2026-10-03 a
 
 **How to apply:** Keep these photos associated with Google Campus rather than the replaced government-housing project.
 
+The user supplied two villa-construction photos on 2026-10-03 to add ORGANO DAMARAGIDA to the showcase.
+
+**Why:** The user identified the project represented by the photos.
+
+**How to apply:** Keep these photos associated with ORGANO DAMARAGIDA; the user has not supplied a client name or a broader city/state location.
+
 ## Consistent image presentation
 
 Keep two high-quality photos per featured project carousel, prioritizing clarity and usable resolution over including every supplied photo.
