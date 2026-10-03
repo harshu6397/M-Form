@@ -1,8 +1,15 @@
 import { motion } from "framer-motion";
+import { ProjectGallery, type ProjectPhoto } from "./project-gallery";
 // First 3 featured — original project images
 import project1Image from "@assets/generated_images/project-1.jpg";
 import project2Image from "@assets/generated_images/project-2.jpg";
-import project3Image from "@assets/generated_images/project-3.jpg";
+import lloydsCover from "@assets/lloyds/exterior-cover.jpg";
+import lloydsWide from "@assets/lloyds/exterior-wide.jpg";
+import lloydsTeam from "@assets/lloyds/installation-team.jpg";
+import lloydsSlab from "@assets/lloyds/slab-overview.jpg";
+import lloydsDetail from "@assets/lloyds/slab-detail.jpg";
+import lloydsFacade from "@assets/lloyds/facade-view.jpg";
+import lloydsFacadeDetail from "@assets/lloyds/facade-detail.jpg";
 // Small cards — user-uploaded project photos (one per project)
 import smallImg1  from "@assets/projects_1784363875721.jpg";
 import smallImg2  from "@assets/projects2_1784363875721.jpg";
@@ -27,9 +34,19 @@ const categoryBadge: Record<Category, string> = {
   "Government Housing": "bg-cyan-800/90 text-cyan-50",
 };
 
-const featuredProjects: { title: string; location: string; category: Category; image: string; client?: string }[] = [
+const lloydsPhotos: ProjectPhoto[] = [
+  { src: lloydsCover, description: "Exterior aluminium formwork installation" },
+  { src: lloydsWide, description: "Wide view of the building formwork" },
+  { src: lloydsTeam, description: "Site team installing panels and reinforcement" },
+  { src: lloydsSlab, description: "Slab reinforcement and surrounding site" },
+  { src: lloydsDetail, description: "Slab-edge formwork and reinforcement detail" },
+  { src: lloydsFacade, description: "Facade panels and working platforms" },
+  { src: lloydsFacadeDetail, description: "Close view of the facade formwork" },
+];
+
+const featuredProjects: { title: string; location: string; category: Category; image: string; client?: string; photos?: ProjectPhoto[] }[] = [
   { title: "YIIRS Hostel",  location: "Khammam, Telangana",        category: "Institutional",      image: project2Image, client: "SRR Projects Pvt Ltd" },
-  { title: "Lloyeds",       location: "Bangalore, Karnataka",       category: "Residential",        image: project3Image, client: "Lloyeds Realty Developers Ltd" },
+  { title: "LLOYDS",        location: "Bangalore, Karnataka",       category: "Residential",        image: lloydsCover, client: "Lloyeds Realty Developers Ltd", photos: lloydsPhotos },
   { title: "APTIDCO",       location: "Vijayawada, Andhra Pradesh", category: "Government Housing", image: project1Image, client: "Government of Andhra Pradesh" },
 ];
 
@@ -84,6 +101,9 @@ export function Projects() {
               transition={{ duration: 0.6, delay: index * 0.12 }}
               className="group cursor-default"
             >
+              {project.photos ? (
+                <ProjectGallery title={project.title} photos={project.photos} />
+              ) : (
               <div className="relative h-[280px] overflow-hidden bg-black mb-3">
                 <img
                   src={project.image}
@@ -96,6 +116,7 @@ export function Projects() {
                   {project.category}
                 </span>
               </div>
+              )}
               <h4 className="text-xl font-display font-bold text-foreground uppercase mb-1 group-hover:text-secondary transition-colors">
                 {project.title}
               </h4>
