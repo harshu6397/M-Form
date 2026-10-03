@@ -76,9 +76,9 @@ export function Projects() {
           </p>
         </motion.div>
 
-        {/* One broad photograph per project */}
-        <div className="grid md:grid-cols-2 gap-x-8 gap-y-10">
-          {[...featuredProjects, ...moreProjects].map((project, index) => (
+        {/* Five featured projects with broad photographs */}
+        <div className="grid md:grid-cols-2 gap-x-8 gap-y-10 mb-12">
+          {featuredProjects.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 30 }}
@@ -107,6 +107,40 @@ export function Projects() {
               {project.client && (
                 <p className="text-muted-foreground/60 text-[10px] mt-0.5">{project.client}</p>
               )}
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Remaining projects retain their compact cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {moreProjects.map((project, index) => (
+            <motion.div
+              key={project.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: (index % 4) * 0.08 }}
+              className="group overflow-hidden border border-border hover:border-secondary/40 transition-colors duration-300 cursor-default"
+            >
+              <div className="relative h-32 overflow-hidden bg-muted">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: project.position ?? "center" }}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className={`absolute top-2 left-2 text-[9px] font-display font-bold uppercase tracking-wide px-1.5 py-0.5 ${categoryBadge[project.category]}`}>
+                  {project.category}
+                </span>
+              </div>
+              <div className="p-3 bg-card">
+                <h4 className="text-sm font-display font-bold text-foreground uppercase leading-snug mb-0.5 group-hover:text-secondary transition-colors">
+                  {project.title}
+                </h4>
+                <p className="text-muted-foreground text-[10px] uppercase tracking-wider">{project.location}</p>
+              </div>
             </motion.div>
           ))}
         </div>

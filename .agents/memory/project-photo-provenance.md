@@ -35,11 +35,11 @@ The user supplied a construction-site photo on 2026-10-03 for Brahmacorp Busines
 
 ## Consistent image presentation
 
-Use one clear, broad photograph per project, with a simple spacious layout rather than carousels or a cramped collage-style grid.
+Use one clear photograph per project. Keep only four to five featured projects in large, broad frames; retain the smaller cards for the other projects.
 
-**Why:** The user superseded the earlier two-photo carousel request, asking to "remove this collage" and return to "one photo nice resolution and broader view" that looked "neat and clean."
+**Why:** The user superseded the earlier two-photo carousel request, asking for "one photo nice resolution and broader view," then clarified: "those which were in small keep them in small keep only 4 to 5 projects in big picture."
 
-**How to apply:** Select one strong photo per project and preserve the unused source assets without displaying them. Do not reintroduce multi-photo galleries or dense four-column thumbnail rows unless the user asks.
+**How to apply:** Select one strong photo per project and preserve the unused source assets without displaying them. Keep the distinction between large featured projects and compact remaining projects; do not enlarge every entry or reintroduce multi-photo galleries.
 
 Use consistent, filled responsive frames for mixed-orientation project photos, with individual crops focused on the building and formwork rather than empty borders around the full originals.
 
