@@ -3,19 +3,10 @@ import { ProjectGallery, type ProjectPhoto } from "./project-gallery";
 // Featured projects
 import googleCover from "@assets/enhanced-projects/google-campus/campus-cover.jpg";
 import googleExterior from "@assets/enhanced-projects/google-campus/campus-exterior.jpg";
-import googleFacade from "@assets/enhanced-projects/google-campus/curved-facade.jpg";
-import googleFormwork from "@assets/enhanced-projects/google-campus/circular-formwork.jpg";
-import prestigeCover from "@assets/enhanced-projects/prestige-park-grove/building-cover.jpg";
 import prestigeFacade from "@assets/enhanced-projects/prestige-park-grove/tower-facade.jpg";
-import prestigeTowers from "@assets/enhanced-projects/prestige-park-grove/twin-towers.jpg";
 import prestigeGarden from "@assets/enhanced-projects/prestige-park-grove/tower-garden-view.jpg";
 import lloydsCover from "@assets/enhanced-projects/lloyds/exterior-cover.jpg";
-import lloydsWide from "@assets/enhanced-projects/lloyds/exterior-wide.jpg";
 import lloydsTeam from "@assets/enhanced-projects/lloyds/installation-team.jpg";
-import lloydsSlab from "@assets/enhanced-projects/lloyds/slab-overview.jpg";
-import lloydsDetail from "@assets/enhanced-projects/lloyds/slab-detail.jpg";
-import lloydsFacade from "@assets/enhanced-projects/lloyds/facade-view.jpg";
-import lloydsFacadeDetail from "@assets/enhanced-projects/lloyds/facade-detail.jpg";
 // Small cards — user-uploaded project photos (one per project)
 import smallImg1  from "@assets/projects_1784363875721.jpg";
 import smallImg2  from "@assets/projects2_1784363875721.jpg";
@@ -43,29 +34,20 @@ const categoryBadge: Record<Category, string> = {
 const googlePhotos: ProjectPhoto[] = [
   { src: googleCover, description: "Wide view of the campus under construction", position: "35% center" },
   { src: googleExterior, description: "Curved campus exterior and tower crane", position: "center 45%" },
-  { src: googleFacade, description: "Cylindrical facade with circular openings", position: "center 55%" },
-  { src: googleFormwork, description: "Aluminium formwork for a circular opening", position: "center 58%" },
 ];
 
 const prestigePhotos: ProjectPhoto[] = [
-  { src: prestigeCover, description: "Building construction and upper-level formwork", position: "65% center" },
   { src: prestigeFacade, description: "High-rise facade and tower crane", position: "center top" },
-  { src: prestigeTowers, description: "Twin towers under construction" },
   { src: prestigeGarden, description: "Tower and formwork viewed from the landscaped grounds", position: "center top" },
 ];
 
 const lloydsPhotos: ProjectPhoto[] = [
   { src: lloydsCover, description: "Exterior aluminium formwork installation" },
-  { src: lloydsWide, description: "Wide view of the building formwork", position: "35% center" },
   { src: lloydsTeam, description: "Site team installing panels and reinforcement", position: "center 30%" },
-  { src: lloydsSlab, description: "Slab reinforcement and surrounding site" },
-  { src: lloydsDetail, description: "Slab-edge formwork and reinforcement detail" },
-  { src: lloydsFacade, description: "Facade panels and working platforms", position: "center 45%" },
-  { src: lloydsFacadeDetail, description: "Close view of the facade formwork", position: "center 48%" },
 ];
 
 const featuredProjects: { title: string; location: string; category: Category; image: string; client?: string; photos?: ProjectPhoto[] }[] = [
-  { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeCover, photos: prestigePhotos },
+  { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeFacade, photos: prestigePhotos },
   { title: "LLOYDS",        location: "Bangalore, Karnataka",       category: "Residential",        image: lloydsCover, client: "Lloyeds Realty Developers Ltd", photos: lloydsPhotos },
   { title: "Google Campus", location: "Hyderabad, Telangana", category: "Commercial", image: googleCover, photos: googlePhotos },
 ];

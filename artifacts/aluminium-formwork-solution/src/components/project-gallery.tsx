@@ -10,6 +10,7 @@ export function ProjectGallery({ title, photos, category, badgeClassName }: {
   badgeClassName: string;
 }) {
   const [active, setActive] = useState(0);
+  const activeIndex = active % photos.length;
   const touchStart = useRef<number | null>(null);
   const move = (direction: number) => setActive(index => (index + direction + photos.length) % photos.length);
 
@@ -36,10 +37,10 @@ export function ProjectGallery({ title, photos, category, badgeClassName }: {
       }}
     >
       <img
-        src={photos[active].src}
-        alt={`${title} — ${photos[active].description}`}
+        src={photos[activeIndex].src}
+        alt={`${title} — ${photos[activeIndex].description}`}
         className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: photos[active].position ?? "center" }}
+        style={{ objectPosition: photos[activeIndex].position ?? "center" }}
         loading="lazy"
         decoding="async"
       />
@@ -69,16 +70,16 @@ export function ProjectGallery({ title, photos, category, badgeClassName }: {
               key={photo.src}
               type="button"
               aria-label={`Show ${title} photo ${index + 1}: ${photo.description}`}
-              aria-current={index === active ? "true" : undefined}
+              aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => setActive(index)}
               className="flex h-8 w-7 items-center justify-center"
             >
-              <span className={`h-1.5 w-1.5 rounded-full ${index === active ? "bg-white" : "bg-white/40"}`} />
+              <span className={`h-1.5 w-1.5 rounded-full ${index === activeIndex ? "bg-white" : "bg-white/40"}`} />
             </button>
           ))}
         </div>
         <span className="text-xs text-white tabular-nums" aria-live="polite" aria-atomic="true">
-          {active + 1} / {photos.length}
+          {activeIndex + 1} / {photos.length}
         </span>
       </div>
     </div>

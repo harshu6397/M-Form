@@ -23,6 +23,12 @@ The user identified the four campus-construction photos supplied on 2026-10-03 a
 
 ## Consistent image presentation
 
+Keep two high-quality photos per featured project carousel, prioritizing clarity and usable resolution over including every supplied photo.
+
+**Why:** After seeing the enhanced galleries, the user said the photos still did not look picture-perfect and asked to "reduce the quantity to 2 but maintain quality."
+
+**How to apply:** Curate each featured gallery to two strong photos; preserve the unused source assets without displaying them. Do not add weaker shots just to increase the count.
+
 Use consistent, filled responsive frames for mixed-orientation project photos, with individual crops focused on the building and formwork rather than empty borders around the full originals.
 
 **Why:** The user rejected the uneven appearance caused by fitting differently proportioned photos fully inside the carousel.
