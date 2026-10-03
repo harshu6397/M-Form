@@ -28,3 +28,11 @@ Use consistent, filled responsive frames for mixed-orientation project photos, w
 **Why:** The user rejected the uneven appearance caused by fitting differently proportioned photos fully inside the carousel.
 
 **How to apply:** When adding photos to this project showcase, maintain a stable frame shape across slides and adjust the focal crop per photo without stretching.
+
+## Photo enhancement
+
+Enhance showcase photography with exposure, contrast, colour and light sharpening adjustments, preserving the actual construction details rather than regenerating the images.
+
+**Why:** These photos document real project work; generative edits can change the buildings or formwork being showcased.
+
+**How to apply:** Keep the unedited sources and create separate enhanced derivatives. Adjust from the preserved source rather than repeatedly processing already enhanced outputs.

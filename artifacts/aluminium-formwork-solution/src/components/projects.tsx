@@ -1,21 +1,21 @@
 import { motion } from "framer-motion";
 import { ProjectGallery, type ProjectPhoto } from "./project-gallery";
 // Featured projects
-import googleCover from "@assets/google-campus/campus-cover.jpg";
-import googleExterior from "@assets/google-campus/campus-exterior.jpg";
-import googleFacade from "@assets/google-campus/curved-facade.jpg";
-import googleFormwork from "@assets/google-campus/circular-formwork.jpg";
-import prestigeCover from "@assets/prestige-park-grove/building-cover.jpg";
-import prestigeFacade from "@assets/prestige-park-grove/tower-facade.jpg";
-import prestigeTowers from "@assets/prestige-park-grove/twin-towers.jpg";
-import prestigeGarden from "@assets/prestige-park-grove/tower-garden-view.jpg";
-import lloydsCover from "@assets/lloyds/exterior-cover.jpg";
-import lloydsWide from "@assets/lloyds/exterior-wide.jpg";
-import lloydsTeam from "@assets/lloyds/installation-team.jpg";
-import lloydsSlab from "@assets/lloyds/slab-overview.jpg";
-import lloydsDetail from "@assets/lloyds/slab-detail.jpg";
-import lloydsFacade from "@assets/lloyds/facade-view.jpg";
-import lloydsFacadeDetail from "@assets/lloyds/facade-detail.jpg";
+import googleCover from "@assets/enhanced-projects/google-campus/campus-cover.jpg";
+import googleExterior from "@assets/enhanced-projects/google-campus/campus-exterior.jpg";
+import googleFacade from "@assets/enhanced-projects/google-campus/curved-facade.jpg";
+import googleFormwork from "@assets/enhanced-projects/google-campus/circular-formwork.jpg";
+import prestigeCover from "@assets/enhanced-projects/prestige-park-grove/building-cover.jpg";
+import prestigeFacade from "@assets/enhanced-projects/prestige-park-grove/tower-facade.jpg";
+import prestigeTowers from "@assets/enhanced-projects/prestige-park-grove/twin-towers.jpg";
+import prestigeGarden from "@assets/enhanced-projects/prestige-park-grove/tower-garden-view.jpg";
+import lloydsCover from "@assets/enhanced-projects/lloyds/exterior-cover.jpg";
+import lloydsWide from "@assets/enhanced-projects/lloyds/exterior-wide.jpg";
+import lloydsTeam from "@assets/enhanced-projects/lloyds/installation-team.jpg";
+import lloydsSlab from "@assets/enhanced-projects/lloyds/slab-overview.jpg";
+import lloydsDetail from "@assets/enhanced-projects/lloyds/slab-detail.jpg";
+import lloydsFacade from "@assets/enhanced-projects/lloyds/facade-view.jpg";
+import lloydsFacadeDetail from "@assets/enhanced-projects/lloyds/facade-detail.jpg";
 // Small cards — user-uploaded project photos (one per project)
 import smallImg1  from "@assets/projects_1784363875721.jpg";
 import smallImg2  from "@assets/projects2_1784363875721.jpg";
