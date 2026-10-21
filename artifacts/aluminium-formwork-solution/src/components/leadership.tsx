@@ -5,10 +5,12 @@ import pravinPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_1790
 import anilPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.02_PM_(1)_1790416516158.jpeg";
 import ravinderPortrait from "@assets/WhatsApp_Image_2026-09-23_at_7.37.00_PM_(1)_1790417010918.jpeg";
 import upasnaPortrait from "@assets/upasna_raj_m-form_photo_1790782876716.jpeg";
+import tridibPortrait from "@assets/kalita_ji_photo_1792546166395.jpg";
 
 const directors = [
   { name: "Pravin Karna",      title: "Co-founder & Chairman",       initials: "PK", image: pravinPortrait },
   { name: "Anil Jha Bhardwaj", title: "Co-founder & COO",            initials: "AJ", image: anilPortrait },
+  { name: "Tridib Kalita",     title: "Director Sales",              initials: "TK", image: tridibPortrait },
   { name: "Jitender Dass",     title: "Director",                    initials: "JD", image: jitenderPortrait },
   { name: "Upasna Raj",        title: "Head- Projects & Planning",   initials: "UR", image: upasnaPortrait },
   { name: "Ravinder Kumar",    title: "Head - Production Planning",  initials: "RK", image: ravinderPortrait },
@@ -59,7 +61,7 @@ export function Leadership() {
         </motion.div>
 
         {/* Leadership cards */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 mb-12">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 mb-12">
           {directors.map((member, index) => (
             <motion.div
               key={index}
