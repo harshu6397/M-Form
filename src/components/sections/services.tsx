@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { services } from "@/data/services";
+import type { SiteContent } from "@/lib/content";
 
-export function Services() {
+export function Services({ services }: Pick<SiteContent, "services">) {
   return (
     <section id="services" className="py-20 bg-primary text-primary-foreground">
       <div className="container mx-auto px-6 md:px-12">

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Mail, Phone } from 'lucide-react';
 import mformLogo from '@/assets/brand/logo.webp';
-import { company } from '@/data/company';
+import { getCompany } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -16,7 +16,9 @@ const quickLinks = [
   { label: 'Leadership', href: '/#leadership' },
 ];
 
-export default function NotFound() {
+export default async function NotFound() {
+  const company = await getCompany();
+
   return (
     <main className="relative min-h-[100dvh] w-full overflow-hidden bg-primary text-primary-foreground font-sans flex flex-col">
       {/* Blueprint grid, as in the About section */}

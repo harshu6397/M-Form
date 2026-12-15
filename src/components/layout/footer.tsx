@@ -1,9 +1,9 @@
 "use client";
 
 import mformLogo from "@/assets/brand/logo.webp";
-import { company } from "@/data/company";
+import type { SiteContent } from "@/lib/content";
 
-export function Footer() {
+export function Footer({ company }: Pick<SiteContent, "company">) {
   return (
     <footer className="bg-primary text-primary-foreground border-t border-white/10 pt-8 pb-4">
       <div className="container mx-auto px-6 md:px-12">
