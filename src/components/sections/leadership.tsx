@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { directors, consultancy } from "@/data/team";
 
 export function Leadership() {
@@ -42,10 +43,10 @@ export function Leadership() {
             >
               <div className="bg-muted aspect-[3/4] mb-4 flex items-center justify-center border border-border group-hover:border-secondary transition-colors relative overflow-hidden">
                 {member.image ? (
-                  <img
+                  <Image
                     src={member.image}
-                    loading="lazy"
-                    decoding="async"
+                    fill
+                    sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                     alt={`Portrait of ${member.name}`}
                     className="absolute inset-0 h-full w-full object-cover object-center"
                   />

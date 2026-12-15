@@ -13,6 +13,8 @@ export function Footer() {
             <a href="#home" className="inline-block mb-5 bg-white/95 px-3 py-2">
               <img
                 src={mformLogo.src}
+            width={mformLogo.width}
+            height={mformLogo.height}
                 loading="lazy"
                 decoding="async"
                 alt="M-FORM Aluminium Formwork"

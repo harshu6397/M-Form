@@ -1,7 +1,5 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import heroBgImage from "@/assets/hero/hero-bg.webp";
 
 export function Hero() {
@@ -10,42 +8,38 @@ export function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/60 z-10" />
-        <img
-          src={heroBgImage.src}
-          fetchPriority="high"
+        <Image
+          src={heroBgImage}
           alt="Under-construction high-rise building with a tower crane and engineers in safety helmets"
+          fill
+          preload
+          sizes="100vw"
           className="w-full h-full object-cover object-center"
         />
       </div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-20 pt-20">
         <div className="max-w-4xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white uppercase leading-[1.15] mb-8"
+          <h1
+            style={{ animationDelay: "0.4s" }}
+            className="hero-fade-up text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white uppercase leading-[1.15] mb-8"
           >
             Industrial Precision.<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-white">
               Structural Integrity.
             </span>
-          </motion.h1>
+          </h1>
           
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-lg md:text-xl text-gray-300 max-w-2xl mb-12 font-light"
+          <p
+            style={{ animationDelay: "0.6s" }}
+            className="hero-fade-up text-lg md:text-xl text-gray-300 max-w-2xl mb-12 font-light"
           >
             We design, manufacture, and supply advanced aluminium formwork systems for large-scale residential and commercial concrete construction. Built for speed, engineered for durability.
-          </motion.p>
+          </p>
           
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4"
+          <div
+            style={{ animationDelay: "0.8s" }}
+            className="hero-fade-up flex flex-col sm:flex-row gap-4"
           >
             <a
               href="#contact"
@@ -60,7 +54,7 @@ export function Hero() {
             >
               View Projects
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
       

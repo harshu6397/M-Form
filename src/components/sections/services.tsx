@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { services } from "@/data/services";
 
 export function Services() {
@@ -36,10 +37,10 @@ export function Services() {
             >
               {/* HD site photo */}
               <div className="relative h-52 overflow-hidden">
-                <img
+                <Image
                   src={service.image}
-                  loading="lazy"
-                  decoding="async"
+                  fill
+                  sizes="(min-width: 1024px) 30vw, 90vw"
                   alt={service.imageAlt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />

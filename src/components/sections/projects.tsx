@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { featuredProjects, moreProjects, type Category } from "@/data/projects";
 
 const categoryBadge: Record<Category, string> = {
@@ -50,13 +51,13 @@ export function Projects() {
               className="group cursor-default"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted mb-4">
-                <img
+                <Image
                   src={project.image}
                   alt={project.title}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="w-full h-full object-cover"
                   style={{ objectPosition: project.position ?? "center" }}
-                  loading="lazy"
-                  decoding="async"
                 />
                 <span className={`absolute top-3 left-3 text-[10px] font-display font-bold uppercase tracking-widest px-2 py-1 ${categoryBadge[project.category]}`}>
                   {project.category}
@@ -86,7 +87,9 @@ export function Projects() {
             >
               <div className="relative h-32 overflow-hidden bg-muted">
                 <img
-                  src={project.image}
+                  src={project.image.src}
+                  width={project.image.width}
+                  height={project.image.height}
                   alt={project.title}
                   className="w-full h-full object-cover"
                   style={{ objectPosition: project.position ?? "center" }}

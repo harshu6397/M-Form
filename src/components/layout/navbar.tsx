@@ -36,6 +36,9 @@ export function Navbar() {
         <a href="#home" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center z-50 bg-white py-1">
           <img
             src={mformLogo.src}
+            width={mformLogo.width}
+            height={mformLogo.height}
+            fetchPriority="high"
             alt="M-FORM Aluminium Formwork"
             className="h-[80px] lg:h-[96px] w-auto object-contain"
           />
