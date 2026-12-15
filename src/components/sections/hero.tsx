@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import heroBgImage from "@/assets/hero/hero-bg.webp";
@@ -9,7 +11,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/60 z-10" />
         <img
-          src={heroBgImage}
+          src={heroBgImage.src}
           fetchPriority="high"
           alt="Under-construction high-rise building with a tower crane and engineers in safety helmets"
           className="w-full h-full object-cover object-center"

@@ -9,7 +9,7 @@ import { Leadership } from '@/components/sections/leadership';
 import { Contact } from '@/components/sections/contact';
 
 // The whole website is this one page; sections appear in this order.
-export function Home() {
+export default function Home() {
   return (
     <div className="min-h-screen w-full font-sans">
       <Navbar />

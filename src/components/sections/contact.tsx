@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Clock, Mail, Phone, Send, Factory } from "lucide-react";
 import { Fragment, useState } from "react";

@@ -2,7 +2,7 @@
 
 Website for M-FORM Aluminium Formwork Solutions — live at **https://mformindia.org**.
 
-A single-page site built with React, Vite, Tailwind CSS and Framer Motion.
+A single-page site built with Next.js (App Router), React, Tailwind CSS and Framer Motion. The page is pre-rendered to static HTML at build time, so the content is in the HTML for search engines.
 
 ## Run it locally
 
@@ -10,15 +10,15 @@ Needs Node.js 20+ and pnpm.
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:5173
+pnpm dev        # http://localhost:3000
 ```
 
 Other commands:
 
 | Command | What it does |
 |---|---|
-| `pnpm build` | Production build into `dist/` |
-| `pnpm preview` | Serve the production build locally |
+| `pnpm build` | Production build into `.next/` |
+| `pnpm start` | Serve the production build locally |
 | `pnpm typecheck` | Check the TypeScript code |
 
 ## Folder structure
@@ -44,11 +44,13 @@ src/
 │   ├── layout/        navbar, footer
 │   ├── sections/      one file per page section (hero, about, services, …)
 │   └── ui/            small shared UI pieces (toast, tooltip)
-├── pages/             home page (puts the sections in order) and 404 page
-├── hooks/, lib/       small helpers
-├── App.tsx            routes
-├── main.tsx           entry point
-└── index.css          colours, fonts and global styles
+├── app/
+│   ├── layout.tsx     <head> (title, SEO tags, fonts) around every page
+│   ├── page.tsx       home page — puts the sections in order
+│   ├── not-found.tsx  404 page
+│   ├── providers.tsx  browser-side wrappers (toasts, tooltips)
+│   └── globals.css    colours, fonts and global styles
+└── hooks/, lib/       small helpers
 public/                favicon, robots.txt (copied as-is)
 docs/                  notes (which photo belongs to which project)
 ```
@@ -67,8 +69,12 @@ docs/                  notes (which photo belongs to which project)
 
 **Add a client logo** — put the logo in `src/assets/clients/` and add it to `logoClients` in `src/data/clients.ts`.
 
-The design (layout, colours, animations) lives in `src/components/` and `src/index.css`; content changes should not need to touch those.
+The design (layout, colours, animations) lives in `src/components/` and `src/app/globals.css`; content changes should not need to touch those.
+
+Components that use state, effects or animations start with `"use client"` (they still render to HTML on the server, then become interactive in the browser).
 
 ## Deploy
 
-Hosted on Vercel (project `m-form`). Vercel settings: framework **Vite**, root directory **`/`**, build command **`pnpm build`**, output directory **`dist`**. No environment variables are needed.
+Hosted on Vercel (project `m-form`), connected to GitHub: every push to `main` deploys to https://mformindia.org and every pull request gets a preview link. Build settings are in `vercel.json` (framework Next.js, `pnpm build`). No environment variables are needed.
+
+Vercel installs with pnpm 10 while newer machines may have pnpm 11: keep pnpm settings in `pnpm-workspace.yaml`, not `.npmrc` (pnpm 11 ignores `.npmrc`, which makes the lockfile disagree with Vercel).

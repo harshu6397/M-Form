@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import aboutTextureImage from "@/assets/about/about-texture.webp";
 import { reasons } from "@/data/about";
@@ -47,7 +49,7 @@ export function About() {
             className="relative h-[380px] w-full hidden lg:block"
           >
             <img
-              src={aboutTextureImage}
+              src={aboutTextureImage.src}
               loading="lazy"
               decoding="async"
               alt="Aluminium formwork panel texture"

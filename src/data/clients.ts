@@ -6,11 +6,11 @@ import shapoorjiLogo from "@/assets/clients/shapoorji-pallonji.webp";
 
 // Clients shown with a logo. `dark: true` puts the logo on a dark tile.
 export const logoClients = [
-  { name: "VCN Developers & Builders", logo: vcnLogo, dark: false },
-  { name: "Smart World", logo: smartWorldLogo, dark: false },
-  { name: "T&T – Built on Values", logo: tntLogo, dark: true },
-  { name: "SVS Projects India Pvt Ltd", logo: svsLogo, dark: true },
-  { name: "Shapoorji Pallonji", logo: shapoorjiLogo, dark: false },
+  { name: "VCN Developers & Builders", logo: vcnLogo.src, dark: false },
+  { name: "Smart World", logo: smartWorldLogo.src, dark: false },
+  { name: "T&T – Built on Values", logo: tntLogo.src, dark: true },
+  { name: "SVS Projects India Pvt Ltd", logo: svsLogo.src, dark: true },
+  { name: "Shapoorji Pallonji", logo: shapoorjiLogo.src, dark: false },
 ];
 
 // Clients shown as text only (no logo file yet).

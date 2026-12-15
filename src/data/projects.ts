@@ -22,22 +22,22 @@ export type Category = "Residential" | "Affordable Housing" | "Commercial" | "In
 export type Project = { title: string; location: string; category: Category; image: string; position?: string; client?: string };
 
 export const featuredProjects: Project[] = [
-  { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeCover, position: "center top" },
-  { title: "LLOYDS", location: "Bangalore, Karnataka", category: "Residential", image: lloydsCover, client: "Lloyeds Realty Developers Ltd" },
-  { title: "Google Campus", location: "Hyderabad, Telangana", category: "Commercial", image: googleCover, position: "35% center" },
-  { title: "ORGANO DAMARAGIDA", location: "Damaragida", category: "Residential", image: organoCover, position: "25% center" },
-  { title: "Brahmacorp Business Park", location: "Pune, Maharashtra", category: "Commercial", image: brahmacorpCover },
+  { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeCover.src, position: "center top" },
+  { title: "LLOYDS", location: "Bangalore, Karnataka", category: "Residential", image: lloydsCover.src, client: "Lloyeds Realty Developers Ltd" },
+  { title: "Google Campus", location: "Hyderabad, Telangana", category: "Commercial", image: googleCover.src, position: "35% center" },
+  { title: "ORGANO DAMARAGIDA", location: "Damaragida", category: "Residential", image: organoCover.src, position: "25% center" },
+  { title: "Brahmacorp Business Park", location: "Pune, Maharashtra", category: "Commercial", image: brahmacorpCover.src },
 ];
 
 export const moreProjects: Project[] = [
-  { title: "New Kolkata Sangam",          location: "Serampore, West Bengal",     category: "Residential",        image: newKolkataSangamCover },
-  { title: "Rubrick Tripura",             location: "Hyderabad, Telangana",       category: "Residential",        image: rubrickTripuraCover },
-  { title: "Sublimis",                    location: "Greater Noida West, UP",     category: "Residential",        image: sublimisCover },
-  { title: "The Botanika",                location: "Hyderabad, Telangana",       category: "Residential",        image: botanikaCover },
-  { title: "Fairfox EON Commercial Park", location: "Noida, UP",                  category: "Commercial",         image: fairfoxCover },
-  { title: "Siraspur Hospital — CPWD",    location: "Delhi",                      category: "Institutional",      image: siraspurCover },
-  { title: "Royal Casa",                  location: "Coimbatore, Tamil Nadu",     category: "Institutional",      image: royalCasaCover },
-  { title: "Laurus Synthesis R&D Centre", location: "Hyderabad, Telangana",       category: "Institutional",      image: laurusCover },
-  { title: "HL City Group Housing",       location: "Bahadurgarh, Haryana",       category: "Affordable Housing", image: hlCityCover },
-  { title: "Retaining Wall — NHAI",       location: "Jodhpur, Rajasthan",         category: "Infrastructure",     image: nhaiWallCover },
+  { title: "New Kolkata Sangam",          location: "Serampore, West Bengal",     category: "Residential",        image: newKolkataSangamCover.src },
+  { title: "Rubrick Tripura",             location: "Hyderabad, Telangana",       category: "Residential",        image: rubrickTripuraCover.src },
+  { title: "Sublimis",                    location: "Greater Noida West, UP",     category: "Residential",        image: sublimisCover.src },
+  { title: "The Botanika",                location: "Hyderabad, Telangana",       category: "Residential",        image: botanikaCover.src },
+  { title: "Fairfox EON Commercial Park", location: "Noida, UP",                  category: "Commercial",         image: fairfoxCover.src },
+  { title: "Siraspur Hospital — CPWD",    location: "Delhi",                      category: "Institutional",      image: siraspurCover.src },
+  { title: "Royal Casa",                  location: "Coimbatore, Tamil Nadu",     category: "Institutional",      image: royalCasaCover.src },
+  { title: "Laurus Synthesis R&D Centre", location: "Hyderabad, Telangana",       category: "Institutional",      image: laurusCover.src },
+  { title: "HL City Group Housing",       location: "Bahadurgarh, Haryana",       category: "Affordable Housing", image: hlCityCover.src },
+  { title: "Retaining Wall — NHAI",       location: "Jodhpur, Rajasthan",         category: "Infrastructure",     image: nhaiWallCover.src },
 ];

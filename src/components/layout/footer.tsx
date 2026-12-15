@@ -1,3 +1,5 @@
+"use client";
+
 import mformLogo from "@/assets/brand/logo.webp";
 import { company } from "@/data/company";
 
@@ -10,7 +12,7 @@ export function Footer() {
           <div className="col-span-1 md:col-span-2">
             <a href="#home" className="inline-block mb-5 bg-white/95 px-3 py-2">
               <img
-                src={mformLogo}
+                src={mformLogo.src}
                 loading="lazy"
                 decoding="async"
                 alt="M-FORM Aluminium Formwork"
@@ -42,7 +44,7 @@ export function Footer() {
         </div>
 
         <div className="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3">
-          <p className="text-gray-500 text-xs">
+          <p className="text-gray-500 text-xs" suppressHydrationWarning>
             &copy; {new Date().getFullYear()} M-FORM Aluminium Formwork Solution. All rights reserved.
           </p>
           <div className="text-gray-500 text-xs flex items-center gap-4">

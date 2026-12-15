@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { featuredProjects, moreProjects, type Category } from "@/data/projects";
 
