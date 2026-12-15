@@ -37,6 +37,9 @@ export default buildConfig({
     // Production tables are created/updated by migration files (run during the Vercel build);
     // local development updates the schema automatically.
     migrationDir: path.resolve(dirname, 'migrations'),
+    // Only `pnpm dev` updates the schema automatically. Scripts (seed, migrate) never do,
+    // so running them against the live database can't leave a "dev push" marker behind.
+    push: process.env.NODE_ENV === 'development',
   }),
   sharp,
   graphQL: { disable: true },

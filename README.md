@@ -13,6 +13,7 @@ cp .env.example .env            # then fill DATABASE_URL and PAYLOAD_SECRET
 docker run -d --name m-form-postgres -e POSTGRES_USER=mform -e POSTGRES_PASSWORD=… \
   -e POSTGRES_DB=mform -p 54329:5432 -v m-form-pgdata:/var/lib/postgresql/data postgres:17-alpine
 pnpm install
+pnpm payload migrate            # create the tables
 pnpm seed                       # load the website content and photos into the database
 pnpm payload run scripts/create-dev-admin.ts   # local admin login from .env
 pnpm dev                        # site: http://localhost:3000  admin: http://localhost:3000/admin
