@@ -5,7 +5,7 @@ import mformLogo from '@/assets/brand/logo.webp';
 import { company } from '@/data/company';
 
 export const metadata: Metadata = {
-  title: 'Page not found | M-FORM',
+  title: 'Page not found',
 };
 
 const quickLinks = [
