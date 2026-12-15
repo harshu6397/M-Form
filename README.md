@@ -35,6 +35,7 @@ src/
 │   └── projects/      one folder per project, main photo is cover.jpg
 ├── data/              ALL website text and lists — edit these to change content
 │   ├── company.ts     email, phone, address, working hours
+│   ├── site.ts        page title, description and URL used for Google and link previews
 │   ├── projects.ts    project list (featured + other projects)
 │   ├── team.tsx       leadership + legal/consultancy team
 │   ├── clients.ts     client logos and names
@@ -49,6 +50,8 @@ src/
 │   ├── page.tsx       home page — puts the sections in order
 │   ├── not-found.tsx  404 page
 │   ├── providers.tsx  browser-side wrappers (toasts, tooltips)
+│   ├── opengraph-image.tsx  preview image shown when the link is shared
+│   ├── robots.ts, sitemap.ts, manifest.ts  generated /robots.txt, /sitemap.xml, /manifest.webmanifest
 │   └── globals.css    colours, fonts and global styles
 └── hooks/, lib/       small helpers
 public/                favicon, robots.txt (copied as-is)
@@ -72,6 +75,14 @@ docs/                  notes (which photo belongs to which project)
 The design (layout, colours, animations) lives in `src/components/` and `src/app/globals.css`; content changes should not need to touch those.
 
 Components that use state, effects or animations start with `"use client"` (they still render to HTML on the server, then become interactive in the browser).
+
+## SEO
+
+- Page title, description and site URL: `src/data/site.ts`.
+- `src/app/layout.tsx` sets the canonical URL, Open Graph / Twitter tags and language (`en-IN`). Fonts are self-hosted with `next/font`.
+- `src/app/page.tsx` adds structured data (schema.org Organization + WebSite) from `src/data/company.ts`, so Google knows the company name, address, phone, email and services.
+- `/sitemap.xml` and `/robots.txt` are generated; add new pages to `src/app/sitemap.ts`.
+- After deploying, submit `https://mformindia.org/sitemap.xml` in Google Search Console.
 
 ## Deploy
 

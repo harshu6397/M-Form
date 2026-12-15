@@ -1,40 +1,63 @@
 import type { Metadata, Viewport } from 'next';
+import { Outfit, Chakra_Petch } from 'next/font/google';
 import { Providers } from './providers';
+import { site } from '@/data/site';
 import './globals.css';
 
-const title = 'M-FORM | Aluminium Formwork Solutions';
-const description = 'Precision-engineered aluminium formwork solutions for construction projects across India.';
+// Fonts are downloaded at build time and served from our own domain
+// (no request to Google Fonts, no render-blocking stylesheet).
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+const chakraPetch = Chakra_Petch({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-chakra-petch',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title,
-  description: 'M-FORM provides precision-engineered aluminium formwork solutions for construction projects across India.',
-  robots: 'index, follow',
-  openGraph: { title, description, type: 'website' },
-  twitter: { card: 'summary_large_image', title, description },
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: '%s | M-FORM',
+  },
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: site.name,
+    locale: 'en_IN',
+    title: site.title,
+    description: site.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.title,
+    description: site.description,
+  },
   icons: {
     icon: [{ url: '/favicon.png', type: 'image/png', sizes: '512x512' }],
     apple: '/favicon.png',
   },
+  category: 'construction',
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
+  themeColor: site.themeColor,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en-IN" className={`${outfit.variable} ${chakraPetch.variable}`}>
       <body>
         <Providers>{children}</Providers>
       </body>
