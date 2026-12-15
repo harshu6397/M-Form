@@ -1,10 +1,10 @@
 import { Scale, Calculator, Users } from "lucide-react";
-import pravinPortrait from "@/assets/team/pravin-karna.jpeg";
-import anilPortrait from "@/assets/team/anil-jha-bhardwaj.jpeg";
-import tridibPortrait from "@/assets/team/tridib-kalita.jpg";
-import jitenderPortrait from "@/assets/team/jitender-dass.jpeg";
-import upasnaPortrait from "@/assets/team/upasna-raj.jpeg";
-import ravinderPortrait from "@/assets/team/ravinder-kumar.jpeg";
+import pravinPortrait from "@/assets/team/pravin-karna.webp";
+import anilPortrait from "@/assets/team/anil-jha-bhardwaj.webp";
+import tridibPortrait from "@/assets/team/tridib-kalita.webp";
+import jitenderPortrait from "@/assets/team/jitender-dass.webp";
+import upasnaPortrait from "@/assets/team/upasna-raj.webp";
+import ravinderPortrait from "@/assets/team/ravinder-kumar.webp";
 
 // Leadership section, shown in this order.
 export const directors = [

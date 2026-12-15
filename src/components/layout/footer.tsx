@@ -1,4 +1,4 @@
-import mformLogo from "@/assets/brand/logo.png";
+import mformLogo from "@/assets/brand/logo.webp";
 import { company } from "@/data/company";
 
 export function Footer() {
@@ -11,6 +11,8 @@ export function Footer() {
             <a href="#home" className="inline-block mb-5 bg-white/95 px-3 py-2">
               <img
                 src={mformLogo}
+                loading="lazy"
+                decoding="async"
                 alt="M-FORM Aluminium Formwork"
                 className="h-[88px] w-auto object-contain"
               />

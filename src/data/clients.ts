@@ -1,8 +1,8 @@
-import vcnLogo from "@/assets/clients/vcn-developers.jpeg";
-import smartWorldLogo from "@/assets/clients/smart-world.jpeg";
-import tntLogo from "@/assets/clients/tnt.jpeg";
-import svsLogo from "@/assets/clients/svs-projects.jpeg";
-import shapoorjiLogo from "@/assets/clients/shapoorji-pallonji.jpeg";
+import vcnLogo from "@/assets/clients/vcn-developers.webp";
+import smartWorldLogo from "@/assets/clients/smart-world.webp";
+import tntLogo from "@/assets/clients/tnt.webp";
+import svsLogo from "@/assets/clients/svs-projects.webp";
+import shapoorjiLogo from "@/assets/clients/shapoorji-pallonji.webp";
 
 // Clients shown with a logo. `dark: true` puts the logo on a dark tile.
 export const logoClients = [

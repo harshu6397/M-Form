@@ -1,9 +1,9 @@
 // Featured projects (large cards) — photos in src/assets/projects/<project>/
-import prestigeCover from "@/assets/projects/prestige-park-grove/cover.jpg";
-import lloydsCover from "@/assets/projects/lloyds/cover.jpg";
-import googleCover from "@/assets/projects/google-campus/cover.jpg";
-import organoCover from "@/assets/projects/organo-damaragida/cover.jpg";
-import brahmacorpCover from "@/assets/projects/brahmacorp-business-park/cover.jpg";
+import prestigeCover from "@/assets/projects/prestige-park-grove/cover.webp";
+import lloydsCover from "@/assets/projects/lloyds/cover.webp";
+import googleCover from "@/assets/projects/google-campus/cover.webp";
+import organoCover from "@/assets/projects/organo-damaragida/cover.webp";
+import brahmacorpCover from "@/assets/projects/brahmacorp-business-park/cover.webp";
 // Other projects (small cards) — one photo per project
 import newKolkataSangamCover from "@/assets/projects/new-kolkata-sangam/cover.jpg";
 import rubrickTripuraCover from "@/assets/projects/rubrick-tripura/cover.jpg";
@@ -11,7 +11,7 @@ import sublimisCover from "@/assets/projects/sublimis/cover.jpg";
 import botanikaCover from "@/assets/projects/the-botanika/cover.jpg";
 import fairfoxCover from "@/assets/projects/fairfox-eon-commercial-park/cover.jpg";
 import siraspurCover from "@/assets/projects/siraspur-hospital-cpwd/cover.jpg";
-import royalCasaCover from "@/assets/projects/royal-casa/cover.jpg";
+import royalCasaCover from "@/assets/projects/royal-casa/cover.webp";
 import laurusCover from "@/assets/projects/laurus-synthesis-rd-centre/cover.jpg";
 import hlCityCover from "@/assets/projects/hl-city-group-housing/cover.jpg";
 import nhaiWallCover from "@/assets/projects/retaining-wall-nhai/cover.jpg";

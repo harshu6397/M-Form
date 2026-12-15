@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import heroBgImage from "@/assets/hero/hero-bg.jpg";
+import heroBgImage from "@/assets/hero/hero-bg.webp";
 
 export function Hero() {
   return (
@@ -10,6 +10,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-black/60 z-10" />
         <img
           src={heroBgImage}
+          fetchPriority="high"
           alt="Under-construction high-rise building with a tower crane and engineers in safety helmets"
           className="w-full h-full object-cover object-center"
         />

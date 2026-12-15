@@ -1,7 +1,7 @@
 import { HardHat, BookOpen, Cpu } from "lucide-react";
-import onsiteImage from "@/assets/services/onsite-technical-assistance.jpg";
-import trainingImage from "@/assets/services/demonstration-training.jpg";
-import designImage from "@/assets/services/technical-design-planning.jpg";
+import onsiteImage from "@/assets/services/onsite-technical-assistance.webp";
+import trainingImage from "@/assets/services/demonstration-training.webp";
+import designImage from "@/assets/services/technical-design-planning.webp";
 
 // Services section cards, shown in this order.
 export const services = [
