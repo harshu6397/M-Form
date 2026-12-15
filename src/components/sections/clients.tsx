@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { logoClients, textClients } from "@/data/clients";
 
@@ -38,7 +40,9 @@ export function Clients() {
               }`}
             >
               <img
-                src={client.logo}
+                src={client.logo.src}
+                width={client.logo.width}
+                height={client.logo.height}
                 alt={client.name}
                 className="max-h-14 max-w-full w-auto object-contain"
               />

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import mformLogo from "@/assets/brand/logo.webp";
@@ -33,7 +35,10 @@ export function Navbar() {
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <a href="#home" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center z-50 bg-white py-1">
           <img
-            src={mformLogo}
+            src={mformLogo.src}
+            width={mformLogo.width}
+            height={mformLogo.height}
+            fetchPriority="high"
             alt="M-FORM Aluminium Formwork"
             className="h-[80px] lg:h-[96px] w-auto object-contain"
           />

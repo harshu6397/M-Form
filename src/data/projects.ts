@@ -16,10 +16,12 @@ import laurusCover from "@/assets/projects/laurus-synthesis-rd-centre/cover.jpg"
 import hlCityCover from "@/assets/projects/hl-city-group-housing/cover.jpg";
 import nhaiWallCover from "@/assets/projects/retaining-wall-nhai/cover.jpg";
 
+import type { StaticImageData } from "next/image";
+
 export type Category = "Residential" | "Affordable Housing" | "Commercial" | "Institutional" | "Infrastructure" | "Government Housing";
 
 // `position` = which part of the photo stays visible when it is cropped (CSS object-position).
-export type Project = { title: string; location: string; category: Category; image: string; position?: string; client?: string };
+export type Project = { title: string; location: string; category: Category; image: StaticImageData; position?: string; client?: string };
 
 export const featuredProjects: Project[] = [
   { title: "Prestige Park Grove", location: "Bangalore, Karnataka", category: "Residential", image: prestigeCover, position: "center top" },

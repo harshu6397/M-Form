@@ -39,8 +39,9 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: hsl(var(--destructive-border));
 
-  --font-sans: 'Outfit', sans-serif;
-  --font-display: 'Chakra Petch', sans-serif;
+  /* Font files come from next/font in src/app/layout.tsx */
+  --font-sans: var(--font-outfit), 'Outfit', sans-serif;
+  --font-display: var(--font-chakra-petch), 'Chakra Petch', sans-serif;
 
   --radius-sm: 0;
   --radius-md: 0;
@@ -139,4 +140,18 @@
     font-family: var(--font-display);
     @apply uppercase tracking-tight;
   }
+}
+
+/* Hero entrance: same fade-up as before, but in CSS so it starts as soon as
+   the page paints instead of waiting for JavaScript (faster Largest
+   Contentful Paint). Delay is set per element with animation-delay. */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-fade-up {
+  animation: hero-fade-up 0.8s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-up { animation: none; }
 }
