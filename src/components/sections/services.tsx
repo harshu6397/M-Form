@@ -36,6 +36,8 @@ export function Services() {
               <div className="relative h-52 overflow-hidden">
                 <img
                   src={service.image}
+                  loading="lazy"
+                  decoding="async"
                   alt={service.imageAlt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />

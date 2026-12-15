@@ -42,6 +42,8 @@ export function Leadership() {
                 {member.image ? (
                   <img
                     src={member.image}
+                    loading="lazy"
+                    decoding="async"
                     alt={`Portrait of ${member.name}`}
                     className="absolute inset-0 h-full w-full object-cover object-center"
                   />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import mformLogo from "@/assets/brand/logo.png";
+import mformLogo from "@/assets/brand/logo.webp";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
