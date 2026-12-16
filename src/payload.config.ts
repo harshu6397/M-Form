@@ -29,7 +29,12 @@ const useBlob = !useS3 && Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   // Origins allowed to use the admin's login cookie (admin subdomain + main site).
-  csrf: [process.env.ADMIN_HOST && `https://${process.env.ADMIN_HOST}`, process.env.SITE_URL, 'http://localhost:3000'].filter(
+  // Sites allowed to use the login cookie. Locally, whichever port `next dev` runs on.
+  csrf: [
+    process.env.ADMIN_HOST && `https://${process.env.ADMIN_HOST}`,
+    process.env.SITE_URL,
+    `http://localhost:${process.env.PORT || 3000}`,
+  ].filter(
     (origin): origin is string => Boolean(origin),
   ),
   db: postgresAdapter({
@@ -63,6 +68,7 @@ export default buildConfig({
         Icon: '/payload/components/Icon#Icon',
       },
       beforeNavLinks: ['/payload/components/NavBrand#NavBrand'],
+      afterLogin: ['/payload/components/LoginLoader#LoginLoader'],
       logout: { Button: '/payload/components/LogoutButton#LogoutButton' },
       views: {
         dashboard: { Component: '/payload/components/Dashboard#Dashboard' },

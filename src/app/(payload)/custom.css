@@ -239,3 +239,39 @@ div.nav__link { background: var(--color-base-800); border-left-color: var(--mfor
   border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 .mform-logout:hover { background: var(--color-base-850); border-color: var(--color-base-700); color: #fff !important; }
+
+/* Login button: spinner while signing in (set by LoginLoader.tsx) */
+.login__form .form-submit button[data-loading='true'] {
+  position: relative;
+  pointer-events: none;
+  opacity: 1;
+}
+.login__form .form-submit button[data-loading='true'] .btn__label { visibility: hidden; }
+.login__form .form-submit button[data-loading='true']::after {
+  content: 'Signing in…';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.login__form .form-submit button[data-loading='true']::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -76px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mform-spin 0.7s linear infinite;
+}
+@keyframes mform-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .login__form .form-submit button[data-loading='true']::before { animation-duration: 2s; }
+}
