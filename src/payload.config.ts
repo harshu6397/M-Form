@@ -51,6 +51,8 @@ export default buildConfig({
     // Dark theme, black & white (grey scale in src/app/(payload)/custom.css).
     theme: 'dark',
     importMap: { baseDir: path.resolve(dirname) },
+    // Top-right account button shows the user's name, role and initials.
+    avatar: { Component: '/payload/components/AccountAvatar#AccountAvatar' },
     meta: {
       titleSuffix: ' — M-FORM Admin',
       icons: [{ rel: 'icon', type: 'image/png', url: '/favicon.png' }],
@@ -61,6 +63,7 @@ export default buildConfig({
         Icon: '/payload/components/Icon#Icon',
       },
       beforeNavLinks: ['/payload/components/NavBrand#NavBrand'],
+      logout: { Button: '/payload/components/LogoutButton#LogoutButton' },
       views: {
         dashboard: { Component: '/payload/components/Dashboard#Dashboard' },
         // No public sign-up: replace the "Create first user" screen with a notice.
