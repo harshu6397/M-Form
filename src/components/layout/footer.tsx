@@ -1,6 +1,7 @@
 "use client";
 
 import mformLogo from "@/assets/brand/logo.webp";
+import ssLogo from "@/assets/brand/ss-logo.webp";
 import type { SiteContent } from "@/lib/content";
 
 export function Footer({ company }: Pick<SiteContent, "company">) {
@@ -46,8 +47,9 @@ export function Footer({ company }: Pick<SiteContent, "company">) {
         </div>
 
         <div className="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3">
-          <p className="text-gray-500 text-xs" suppressHydrationWarning>
-            &copy; {new Date().getFullYear()} M-FORM Aluminium Formwork Solution. All rights reserved.
+          <p className="text-gray-500 text-xs flex items-center gap-1.5">
+            <img src={ssLogo.src} alt="SS" width={14} height={14} className="w-3.5 h-3.5 rounded-full shrink-0" />
+            All rights reserved @MForm Technologies Pvt. Ltd.
           </p>
           <div className="text-gray-500 text-xs flex items-center gap-4">
             <span>{company.email}</span>
