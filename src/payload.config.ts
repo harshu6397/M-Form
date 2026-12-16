@@ -69,6 +69,7 @@ export default buildConfig({
       },
       beforeNavLinks: ['/payload/components/NavBrand#NavBrand'],
       afterLogin: ['/payload/components/LoginLoader#LoginLoader'],
+      providers: ['/payload/components/PhotoFieldHelper#PhotoFieldHelper'],
       logout: { Button: '/payload/components/LogoutButton#LogoutButton' },
       views: {
         dashboard: { Component: '/payload/components/Dashboard#Dashboard' },

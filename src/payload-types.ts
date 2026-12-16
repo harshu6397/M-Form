@@ -197,7 +197,7 @@ export interface Team {
   name: string;
   title: string;
   /**
-   * Portrait photo. Without a photo, the person's initials are shown.
+   * Portrait photo. Click "Change photo" to upload a new one. Without a photo, the person's initials are shown.
    */
   photo?: (number | null) | Media;
   updatedAt: string;

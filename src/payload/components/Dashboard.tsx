@@ -34,11 +34,11 @@ function DashCard({ card }: { card: Card }) {
         )}
       </Link>
       <div className="mform-card__actions">
-        <Link href={card.href} className="mform-card__link">
+        <Link href={card.href} className="mform-card__link mform-btn mform-btn--outline">
           {card.createHref ? 'Manage' : 'Edit'} <ArrowRight size={14} />
         </Link>
         {card.createHref && (
-          <Link href={card.createHref} className="mform-card__add">
+          <Link href={card.createHref} className="mform-card__add mform-btn mform-btn--solid">
             <Plus size={14} /> Add
           </Link>
         )}
@@ -116,7 +116,7 @@ export async function Dashboard() {
         <section className="mform-section">
           <div className="mform-section__head">
             <h2 className="mform-section__title"><Inbox size={18} /> Latest enquiries</h2>
-            <Link href="/admin/collections/enquiries" className="mform-card__link">View all <ArrowRight size={14} /></Link>
+            <Link href="/admin/collections/enquiries" className="mform-card__link mform-btn mform-btn--outline">View all <ArrowRight size={14} /></Link>
           </div>
           {latest.docs.length === 0 ? (
             <div className="mform-empty">

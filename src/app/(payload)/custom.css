@@ -50,16 +50,123 @@ h1, h2, h3, h4, h5, h6,
 }
 h1, h2 { text-transform: uppercase; letter-spacing: -0.01em; }
 
-/* Primary buttons: white with black text */
+/* Buttons: one look everywhere. Solid white = main action (Save, Change
+   photo, + Add); white outline = everything else (Create New, Choose from
+   existing, Edit details, Manage...). Square corners, uppercase labels. */
+:root {
+  --mform-btn-font: 600 11px/1 var(--mform-font-display);
+  --mform-btn-tracking: 0.08em;
+  --mform-btn-outline: 1px solid var(--color-base-500);
+  --mform-btn-outline-hover: 1px solid var(--mform-white);
+}
+.btn--style-primary,
+.btn--style-secondary,
+.btn--style-pill,
+.btn--style-subtle {
+  border-radius: 0;
+  font-family: var(--mform-font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--mform-btn-tracking);
+}
 .btn--style-primary {
   --bg-color: var(--mform-accent);
   --hover-bg: var(--mform-accent-hover);
   --color: var(--mform-on-accent);
   --hover-color: var(--mform-on-accent);
-  font-family: var(--mform-font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  --btn-border: 1px solid var(--mform-accent);
+  --hover-btn-border: 1px solid var(--mform-accent-hover);
 }
+.btn--style-secondary,
+.btn--style-pill,
+.btn--style-subtle {
+  --bg-color: transparent;
+  --hover-bg: transparent;
+  --color: var(--mform-white);
+  --hover-color: var(--mform-white);
+  --btn-border: var(--mform-btn-outline);
+  --hover-btn-border: var(--mform-btn-outline-hover);
+  border: var(--btn-border);
+}
+.btn--style-secondary:hover,
+.btn--style-pill:hover,
+.btn--style-subtle:hover { border: var(--hover-btn-border); }
+.btn--style-pill.btn--size-small,
+.btn--style-subtle.btn--size-small { font-size: 11px; padding: 6px 12px; }
+.btn--disabled.btn--style-secondary,
+.btn--disabled.btn--style-pill,
+.btn--disabled.btn--style-subtle { opacity: 0.45; }
+
+.list-controls__toggle-columns,
+.list-controls__toggle-where {
+  border-radius: 0;
+  background: transparent !important;
+  border: var(--mform-btn-outline);
+  color: var(--mform-white) !important;
+  font-family: var(--mform-font-display);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: var(--mform-btn-tracking);
+}
+.list-controls__toggle-columns:hover,
+.list-controls__toggle-where:hover,
+.list-controls__toggle-columns[aria-expanded='true'],
+.list-controls__toggle-where[aria-expanded='true'] { border: var(--mform-btn-outline-hover); }
+
+/* "+ Add Line", "+ Add Filter" and similar add buttons */
+.btn--style-icon-label.btn--icon-style-with-border {
+  --color: var(--mform-white);
+  --hover-color: var(--mform-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 8px;
+  border: var(--mform-btn-outline);
+  border-radius: 0;
+  color: var(--mform-white);
+  font-family: var(--mform-font-display);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: var(--mform-btn-tracking);
+}
+.btn--style-icon-label.btn--icon-style-with-border:hover { border: var(--mform-btn-outline-hover); }
+.btn--style-icon-label.btn--icon-style-with-border .btn__icon { border: 0; }
+.btn--style-icon-label.btn--icon-style-with-border .btn__label { color: var(--mform-white); }
+
+/* "Collapse All" / "Show All" on lists of rows */
+.array-field__header-action {
+  padding: 5px 10px;
+  border: var(--mform-btn-outline);
+  border-radius: 0;
+  color: var(--mform-white);
+  font-family: var(--mform-font-display);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: var(--mform-btn-tracking);
+  text-decoration: none;
+}
+.array-field__header-action:hover { border: var(--mform-btn-outline-hover); text-decoration: none; }
+
+/* Same look for links styled as buttons in the custom dashboard */
+.mform-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font: var(--mform-btn-font);
+  text-transform: uppercase;
+  letter-spacing: var(--mform-btn-tracking);
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mform-btn--solid { background: var(--mform-accent); border: 1px solid var(--mform-accent); color: var(--mform-on-accent) !important; }
+.mform-btn--solid:hover { background: var(--mform-accent-hover); border-color: var(--mform-accent-hover); }
+.mform-btn--outline { background: transparent; border: var(--mform-btn-outline); color: var(--mform-white) !important; }
+.mform-btn--outline:hover { border: var(--mform-btn-outline-hover); }
 
 /* Links and focus */
 a { text-decoration-color: color-mix(in srgb, var(--mform-white) 40%, transparent); }
@@ -188,15 +295,7 @@ div.nav__link { background: var(--color-base-800); border-left-color: var(--mfor
 .mform-card__count strong { font-family: var(--mform-font-display); font-size: 24px; line-height: 1; color: #fff; }
 .mform-card__count span { font-size: 11px; color: var(--color-base-400); white-space: nowrap; margin-top: 4px; }
 .mform-card__actions { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-top: 1px solid var(--color-base-750); }
-.mform-card__link, .mform-card__add {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
-  text-decoration: none !important;
-}
-.mform-card__link { color: #cfcfcf !important; }
-.mform-card__link:hover { color: #fff !important; }
-.mform-card__add { padding: 5px 10px; background: var(--mform-accent); color: var(--mform-on-accent) !important; }
-.mform-card__add:hover { background: var(--mform-accent-hover); }
+/* .mform-card__link / __add use the shared .mform-btn styles above */
 
 .mform-empty { padding: 18px; font-size: 13px; line-height: 1.5; color: var(--color-base-300); background: var(--color-base-850); border: 1px dashed var(--color-base-650); }
 .mform-enquiries { list-style: none; margin: 0; padding: 0; border: 1px solid var(--color-base-750); }
@@ -275,3 +374,37 @@ div.nav__link { background: var(--color-base-800); border-left-color: var(--mfor
 @media (prefers-reduced-motion: reduce) {
   .login__form .form-submit button[data-loading='true']::before { animation-duration: 2s; }
 }
+
+/* Single-photo fields: labelled "Edit details" / "Change photo" buttons
+   instead of tiny icons (PhotoFieldHelper.tsx opens the upload window). */
+.upload--has-one .upload-relationship-details__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 8px;
+}
+.upload--has-one .upload-relationship-details__edit,
+.upload--has-one .upload-relationship-details__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 0;
+  font: var(--mform-btn-font);
+  text-transform: uppercase;
+  letter-spacing: var(--mform-btn-tracking);
+  white-space: nowrap;
+}
+.upload--has-one .upload-relationship-details__edit { background: transparent; border: var(--mform-btn-outline); color: var(--mform-white); }
+.upload--has-one .upload-relationship-details__edit:hover { border: var(--mform-btn-outline-hover); }
+.upload--has-one .upload-relationship-details__remove { background: var(--mform-accent); border: 1px solid var(--mform-accent); color: var(--mform-on-accent); }
+.upload--has-one .upload-relationship-details__remove:hover { background: var(--mform-accent-hover); }
+.upload--has-one .upload-relationship-details__edit::after { content: 'Edit details'; }
+.upload--has-one .upload-relationship-details__remove::after { content: 'Change photo'; }
+.upload--has-one .upload-relationship-details__edit .btn__icon { width: 14px; height: 14px; }
+.upload--has-one .upload-relationship-details__remove .btn__icon { display: none; }
+
+/* Document tabs (Edit | API | Versions): the API tab is turned off, so most
+   pages have a lone "Edit" tab that does nothing. Hide the bar in that case. */
+.doc-tabs__tabs-container:has(.doc-tabs__tabs > :only-child) { display: none; }
