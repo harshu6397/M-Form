@@ -4,6 +4,7 @@ import { Icon as Icon_25a5cf3faf5e08eebe54818d469bcd19 } from '../../../payload/
 import { Logo as Logo_c7b97bbbec2f12a09b3a4e5bba180831 } from '../../../payload/components/Logo'
 import { LoginLoader as LoginLoader_3dc83e8c4d771e34e2d1d71a0c825ea1 } from '../../../payload/components/LoginLoader'
 import { NavBrand as NavBrand_a45be23d1892af4f119f31f9e8736c16 } from '../../../payload/components/NavBrand'
+import { PhotoFieldHelper as PhotoFieldHelper_2a871a6cd897454e41cd53c625cd9729 } from '../../../payload/components/PhotoFieldHelper'
 import { Dashboard as Dashboard_85b72bc5c0d30238d51de444df4399a6 } from '../../../payload/components/Dashboard'
 import { NoSignup as NoSignup_313d7b8d2f5b9b9dc39312439a78f56d } from '../../../payload/components/NoSignup'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -18,6 +19,7 @@ export const importMap = {
   "/payload/components/Logo#Logo": Logo_c7b97bbbec2f12a09b3a4e5bba180831,
   "/payload/components/LoginLoader#LoginLoader": LoginLoader_3dc83e8c4d771e34e2d1d71a0c825ea1,
   "/payload/components/NavBrand#NavBrand": NavBrand_a45be23d1892af4f119f31f9e8736c16,
+  "/payload/components/PhotoFieldHelper#PhotoFieldHelper": PhotoFieldHelper_2a871a6cd897454e41cd53c625cd9729,
   "/payload/components/Dashboard#Dashboard": Dashboard_85b72bc5c0d30238d51de444df4399a6,
   "/payload/components/NoSignup#NoSignup": NoSignup_313d7b8d2f5b9b9dc39312439a78f56d,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

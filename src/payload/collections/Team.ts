@@ -24,7 +24,7 @@ export const Team: CollectionConfig = {
       name: 'photo',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Portrait photo. Without a photo, the person\'s initials are shown.' },
+      admin: { description: 'Portrait photo. Click "Change photo" to upload a new one. Without a photo, the person\'s initials are shown.' },
     },
   ],
 };

@@ -275,3 +275,39 @@ div.nav__link { background: var(--color-base-800); border-left-color: var(--mfor
 @media (prefers-reduced-motion: reduce) {
   .login__form .form-submit button[data-loading='true']::before { animation-duration: 2s; }
 }
+
+/* Single-photo fields: labelled "Edit details" / "Change photo" buttons
+   instead of tiny icons (PhotoFieldHelper.tsx opens the upload window). */
+.upload--has-one .upload-relationship-details__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 8px;
+}
+.upload--has-one .upload-relationship-details__edit,
+.upload--has-one .upload-relationship-details__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--theme-elevation-400);
+  color: var(--theme-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.upload--has-one .upload-relationship-details__edit::after { content: 'Edit details'; }
+.upload--has-one .upload-relationship-details__remove::after { content: 'Change photo'; }
+.upload--has-one .upload-relationship-details__remove {
+  background: var(--mform-accent);
+  border-color: var(--mform-accent);
+  color: var(--mform-on-accent);
+}
+.upload--has-one .upload-relationship-details__edit:hover { border-color: var(--theme-text); }
+.upload--has-one .upload-relationship-details__remove:hover { opacity: 0.85; }
+.upload--has-one .upload-relationship-details__edit .btn__icon,
+.upload--has-one .upload-relationship-details__remove .btn__icon { width: 14px; height: 14px; }
+.upload--has-one .upload-relationship-details__remove .btn__icon { display: none; }
