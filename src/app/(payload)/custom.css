@@ -211,3 +211,9 @@ div.nav__link { background: var(--color-base-800); border-left-color: var(--mfor
 .mform-pill--new { background: var(--mform-white); color: var(--mform-black); }
 .mform-pill--contacted { background: rgba(255, 255, 255, 0.14); color: #e5e5e5; }
 .mform-pill--closed { background: var(--color-base-750); color: var(--color-base-300); }
+
+/* ---- "No public sign-up" notice (replaces Create first user) ---- */
+.mform-nosignup { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; max-width: 420px; margin: 0 auto; }
+.mform-nosignup__title { margin: 18px 0 0; font-size: 26px; color: #fff; }
+.mform-nosignup__text { margin: 0; color: var(--color-base-300); line-height: 1.55; }
+.mform-nosignup__link { margin-top: 6px; font-size: 13px; color: #cfcfcf !important; }

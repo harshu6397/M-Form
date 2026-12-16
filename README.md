@@ -15,7 +15,7 @@ docker run -d --name m-form-postgres -e POSTGRES_USER=mform -e POSTGRES_PASSWORD
 pnpm install
 pnpm payload migrate            # create the tables
 pnpm seed                       # load the website content and photos into the database
-pnpm payload run scripts/create-dev-admin.ts   # local admin login from .env
+pnpm admin:create               # create a super admin (asks for email, name, password)
 pnpm dev                        # site: http://localhost:3000  admin: http://localhost:3000/admin
 ```
 
@@ -65,6 +65,15 @@ src/
 public/                favicon (copied as-is)
 docs/                  notes (which photo belongs to which project)
 ```
+
+## Admin users
+
+There is no public sign-up. Roles: **Super admin** (everything, including admin users) and **Editor** (website content and enquiries).
+
+- Create the first super admin, or reset a super admin's password, from your own terminal. It asks for the email, name and password (typed hidden):
+  - local database: `pnpm admin:create`
+  - live database: `pnpm admin:create:live` (reads the private, git-ignored `.env.neon`)
+- After that, a super admin adds people in the admin under **Admin users**.
 
 ## Editing content
 

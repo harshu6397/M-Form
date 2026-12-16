@@ -63,6 +63,8 @@ export default buildConfig({
       beforeNavLinks: ['/payload/components/NavBrand#NavBrand'],
       views: {
         dashboard: { Component: '/payload/components/Dashboard#Dashboard' },
+        // No public sign-up: replace the "Create first user" screen with a notice.
+        createFirstUser: { Component: '/payload/components/NoSignup#NoSignup' },
       },
     },
     dateFormat: 'd MMM yyyy, h:mm a',

@@ -269,12 +269,18 @@ export interface Enquiry {
   createdAt: string;
 }
 /**
+ * Super admins can manage everything, including admin users. Editors can edit website content and enquiries.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
   name?: string | null;
+  /**
+   * Only super admins can change roles.
+   */
+  role: 'superadmin' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -479,6 +485,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
