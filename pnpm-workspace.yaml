@@ -1,7 +1,9 @@
 # pnpm settings (single app, not a monorepo).
-# Let esbuild (used by Vite) run its install step.
+# Packages allowed to run their install step (they fetch native binaries).
 # allowBuilds = pnpm 11+, onlyBuiltDependencies = pnpm 9/10 (e.g. on Vercel).
 allowBuilds:
   esbuild: true
+  sharp: true
 onlyBuiltDependencies:
   - esbuild
+  - sharp

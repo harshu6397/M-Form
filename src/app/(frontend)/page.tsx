@@ -8,13 +8,12 @@ import { Clients } from '@/components/sections/clients';
 import { Leadership } from '@/components/sections/leadership';
 import { Contact } from '@/components/sections/contact';
 import mformLogo from '@/assets/brand/logo.webp';
-import { company } from '@/data/company';
-import { services } from '@/data/services';
+import { getSiteContent, type SiteContent } from '@/lib/content';
 import { site } from '@/data/site';
 
 // Structured data: tells Google this page belongs to a company, with its
-// address, phone, email, logo and services. https://schema.org/Organization
-const organizationJsonLd = {
+// address, phone, email, logo and services (from the admin). https://schema.org/Organization
+const organizationJsonLd = ({ company, services }: Pick<SiteContent, 'company' | 'services'>) => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${site.url}/#organization`,
@@ -46,7 +45,7 @@ const organizationJsonLd = {
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name: service.title },
   })),
-};
+});
 
 const websiteJsonLd = {
   '@context': 'https://schema.org',
@@ -57,23 +56,25 @@ const websiteJsonLd = {
 };
 
 // The whole website is this one page; sections appear in this order.
-export default function Home() {
+export default async function Home() {
+  const content = await getSiteContent();
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd, websiteJsonLd]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd(content), websiteJsonLd]) }}
       />
       <div className="min-h-screen w-full font-sans">
         <Navbar />
         <Hero />
-        <About />
-        <Services />
-        <Projects />
-        <Clients />
-        <Leadership />
-        <Contact />
-        <Footer />
+        <About reasons={content.reasons} />
+        <Services services={content.services} />
+        <Projects featuredProjects={content.featuredProjects} moreProjects={content.moreProjects} />
+        <Clients logoClients={content.logoClients} textClients={content.textClients} />
+        <Leadership directors={content.directors} consultancy={content.consultancy} />
+        <Contact company={content.company} />
+        <Footer company={content.company} />
       </div>
     </>
   );

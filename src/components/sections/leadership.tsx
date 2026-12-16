@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { directors, consultancy } from "@/data/team";
+import type { SiteContent } from "@/lib/content";
 
-export function Leadership() {
+export function Leadership({ directors, consultancy }: Pick<SiteContent, "directors" | "consultancy">) {
   return (
     <section id="leadership" className="py-20 bg-background">
       <div className="container mx-auto px-6 md:px-12">

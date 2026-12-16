@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { featuredProjects, moreProjects, type Category } from "@/data/projects";
+import type { Category, SiteContent } from "@/lib/content";
 
 const categoryBadge: Record<Category, string> = {
   "Residential":        "bg-blue-600/90 text-blue-50",
@@ -13,7 +13,7 @@ const categoryBadge: Record<Category, string> = {
   "Government Housing": "bg-cyan-800/90 text-cyan-50",
 };
 
-export function Projects() {
+export function Projects({ featuredProjects, moreProjects }: Pick<SiteContent, "featuredProjects" | "moreProjects">) {
   return (
     <section id="projects" className="py-20 bg-background">
       <div className="container mx-auto px-6 md:px-12">

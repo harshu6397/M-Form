@@ -3,9 +3,9 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import aboutTextureImage from "@/assets/about/about-texture.webp";
-import { reasons } from "@/data/about";
+import type { SiteContent } from "@/lib/content";
 
-export function About() {
+export function About({ reasons }: Pick<SiteContent, "reasons">) {
   return (
     <section id="about" className="py-20 bg-background relative">
       <div className="container mx-auto px-6 md:px-12">

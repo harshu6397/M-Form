@@ -10,6 +10,7 @@ next-env.d.ts
 # local env files
 .env
 .env.*
+!.env.example
 .vercel
 
 # editors
@@ -20,3 +21,6 @@ next-env.d.ts
 # system files
 .DS_Store
 Thumbs.db
+
+# Payload: uploads stored locally in development
+/media

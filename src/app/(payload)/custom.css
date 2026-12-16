@@ -1,0 +1,241 @@
+/* M-FORM admin panel: black & white theme, website fonts (Outfit + Chakra Petch). */
+
+:root {
+  /* Black & white scale. Payload builds every background, border and text shade from it;
+     the dark theme uses 900 as the page background. */
+  --color-base-0: #ffffff;
+  --color-base-50: #fafafa;
+  --color-base-100: #f4f4f4;
+  --color-base-150: #e8e8e8;
+  --color-base-200: #d9d9d9;
+  --color-base-250: #c6c6c6;
+  --color-base-300: #b0b0b0;
+  --color-base-350: #9a9a9a;
+  --color-base-400: #858585;
+  --color-base-450: #717171;
+  --color-base-500: #5e5e5e;
+  --color-base-550: #4f4f4f;
+  --color-base-600: #424242;
+  --color-base-650: #373737;
+  --color-base-700: #2e2e2e;
+  --color-base-750: #262626;
+  --color-base-800: #1f1f1f;
+  --color-base-850: #181818;
+  --color-base-900: #101010;
+  --color-base-950: #0a0a0a;
+  --color-base-1000: #000000;
+
+  /* Black & white palette */
+  --mform-black: #000000;
+  --mform-white: #ffffff;
+  --mform-accent: #ffffff;        /* buttons, active bars, highlights */
+  --mform-accent-hover: #d4d4d4;
+  --mform-on-accent: #000000;     /* text on accent */
+  --mform-muted: #a3a3a3;         /* small labels */
+
+  --font-body: var(--font-outfit), 'Outfit', system-ui, sans-serif;
+  --mform-font-display: var(--font-chakra-petch), 'Chakra Petch', system-ui, sans-serif;
+
+  /* Square corners, like the website */
+  --style-radius-s: 0px;
+  --style-radius-m: 0px;
+  --style-radius-l: 0px;
+}
+
+/* Headings in the display font */
+h1, h2, h3, h4, h5, h6,
+.card__title,
+.nav-group__toggle {
+  font-family: var(--mform-font-display);
+}
+h1, h2 { text-transform: uppercase; letter-spacing: -0.01em; }
+
+/* Primary buttons: white with black text */
+.btn--style-primary {
+  --bg-color: var(--mform-accent);
+  --hover-bg: var(--mform-accent-hover);
+  --color: var(--mform-on-accent);
+  --hover-color: var(--mform-on-accent);
+  font-family: var(--mform-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Links and focus */
+a { text-decoration-color: color-mix(in srgb, var(--mform-white) 40%, transparent); }
+*:focus-visible { outline-color: var(--mform-white); }
+
+/* Collection cards: thin white top edge */
+.card { border-top: 2px solid var(--mform-white); }
+
+/* ---- Login screen brand ---- */
+.mform-login-brand { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.mform-login-brand__tile { background: #fff; padding: 10px 14px; display: inline-block; }
+.mform-login-brand__tile img { display: block; height: 84px; width: auto; }
+.mform-login-brand__label {
+  font-family: var(--mform-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mform-muted);
+}
+.mform-icon { display: block; background: #fff; }
+
+/* ---- Sidebar ---- */
+.nav { background: var(--color-base-950); border-right: 1px solid var(--color-base-800); }
+.mform-nav-brand { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 20px; margin-bottom: 8px; border-bottom: 1px solid var(--color-base-800); }
+.mform-nav-brand__tile { display: inline-block; align-self: flex-start; background: #fff; padding: 6px 10px; }
+.mform-nav-brand__tile img { display: block; height: 44px; width: auto; }
+.mform-nav-brand__site { font-size: 12px; color: var(--mform-muted) !important; text-decoration: none !important; letter-spacing: 0.04em; }
+.mform-nav-brand__site:hover { color: #fff !important; }
+.nav-group__toggle { padding-top: 14px; }
+.nav-group__label {
+  font-family: var(--mform-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-base-400);
+}
+.nav__link {
+  position: relative;
+  padding: 7px 10px !important;
+  margin-left: -10px;
+  border-left: 3px solid transparent;
+  color: var(--color-base-200);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+a.nav__link:hover { background: var(--color-base-850); color: #fff; }
+div.nav__link { background: var(--color-base-800); border-left-color: var(--mform-white); color: #fff; font-weight: 600; }
+
+/* ---- Top bar ---- */
+.app-header__bg { background: var(--color-base-900); }
+
+/* ---- Dashboard ---- */
+.mform-dash { padding-top: 8px; padding-bottom: 48px; }
+.mform-eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--mform-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mform-muted);
+}
+.mform-hero {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 32px;
+  color: #fff;
+  background-color: var(--mform-black);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(120deg, #2a2a2a 0%, #111111 50%, #000000 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+@media (min-width: 1100px) { .mform-hero { grid-template-columns: 1fr auto; align-items: center; } }
+.mform-hero__title { margin: 0 0 6px; color: #fff; font-size: 34px; line-height: 1.1; }
+.mform-hero__text { margin: 0; color: #cfcfcf; }
+.mform-hero__stats { display: grid; grid-template-columns: repeat(2, minmax(130px, 1fr)); gap: 12px; }
+@media (min-width: 768px) { .mform-hero__stats { grid-template-columns: repeat(4, minmax(120px, 1fr)); } }
+.mform-stat {
+  display: flex; flex-direction: column; gap: 6px; padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff !important; text-decoration: none !important;
+  transition: background 0.2s, border-color 0.2s;
+}
+.mform-stat:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.45); }
+.mform-stat--accent { background: var(--mform-white); border-color: var(--mform-white); color: var(--mform-black) !important; }
+.mform-stat--accent:hover { background: var(--mform-accent-hover); border-color: var(--mform-accent-hover); }
+.mform-stat--accent .mform-stat__label { color: #404040; }
+.mform-stat__value { font-family: var(--mform-font-display); font-size: 30px; font-weight: 700; line-height: 1; }
+.mform-stat__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #cfcfcf; }
+
+.mform-dash__grid { display: grid; gap: 28px; }
+@media (min-width: 1200px) {
+  .mform-dash__grid { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+  .mform-section--wide { grid-row: span 2; }
+}
+.mform-section__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.mform-section__title {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 14px; font-size: 15px; letter-spacing: 0.12em; color: var(--color-base-150);
+}
+.mform-section__head .mform-section__title { margin: 0; }
+.mform-section__title::before { content: ''; width: 24px; height: 2px; background: var(--mform-white); }
+
+.mform-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.mform-cards--stack { grid-template-columns: 1fr; }
+.mform-card {
+  display: flex; flex-direction: column;
+  background: var(--color-base-850);
+  border: 1px solid var(--color-base-750);
+  border-top: 2px solid var(--mform-white);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.mform-card:hover { border-color: var(--color-base-550); border-top-color: var(--mform-white); transform: translateY(-2px); }
+.mform-card__main { display: flex; align-items: flex-start; gap: 14px; padding: 18px; flex: 1; color: inherit !important; text-decoration: none !important; }
+.mform-card__icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; background: rgba(255, 255, 255, 0.08); color: var(--mform-white); }
+.mform-card__body { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.mform-card__title { font-family: var(--mform-font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; }
+.mform-card__desc { font-size: 13px; line-height: 1.45; color: var(--color-base-300); }
+.mform-card__count { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.mform-card__count strong { font-family: var(--mform-font-display); font-size: 24px; line-height: 1; color: #fff; }
+.mform-card__count span { font-size: 11px; color: var(--color-base-400); white-space: nowrap; margin-top: 4px; }
+.mform-card__actions { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-top: 1px solid var(--color-base-750); }
+.mform-card__link, .mform-card__add {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  text-decoration: none !important;
+}
+.mform-card__link { color: #cfcfcf !important; }
+.mform-card__link:hover { color: #fff !important; }
+.mform-card__add { padding: 5px 10px; background: var(--mform-accent); color: var(--mform-on-accent) !important; }
+.mform-card__add:hover { background: var(--mform-accent-hover); }
+
+.mform-empty { padding: 18px; font-size: 13px; line-height: 1.5; color: var(--color-base-300); background: var(--color-base-850); border: 1px dashed var(--color-base-650); }
+.mform-enquiries { list-style: none; margin: 0; padding: 0; border: 1px solid var(--color-base-750); }
+.mform-enquiries li + li { border-top: 1px solid var(--color-base-750); }
+.mform-enquiry { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--color-base-850); color: inherit !important; text-decoration: none !important; }
+.mform-enquiry:hover { background: var(--color-base-800); }
+.mform-enquiry__who { display: flex; flex-direction: column; min-width: 0; }
+.mform-enquiry__who strong { color: #fff; }
+.mform-enquiry__who span { font-size: 12px; color: var(--color-base-300); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mform-enquiry__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 12px; color: var(--color-base-400); }
+.mform-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; }
+.mform-pill--new { background: var(--mform-white); color: var(--mform-black); }
+.mform-pill--contacted { background: rgba(255, 255, 255, 0.14); color: #e5e5e5; }
+.mform-pill--closed { background: var(--color-base-750); color: var(--color-base-300); }
+
+/* ---- "No public sign-up" notice (replaces Create first user) ---- */
+.mform-nosignup { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; max-width: 420px; margin: 0 auto; }
+.mform-nosignup__title { margin: 18px 0 0; font-size: 26px; color: #fff; }
+.mform-nosignup__text { margin: 0; color: var(--color-base-300); line-height: 1.55; }
+.mform-nosignup__link { margin-top: 6px; font-size: 13px; color: #cfcfcf !important; }
+
+/* ---- Top-right account: name + role + initials avatar ---- */
+.mform-account { display: inline-flex; align-items: center; gap: 10px; }
+.mform-account__text { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.mform-account__name { font-size: 13px; font-weight: 600; color: #fff; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mform-account__role { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-base-400); }
+.mform-account__avatar {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: #fff; color: #000;
+  font-family: var(--mform-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.04em;
+}
+@media (max-width: 640px) { .mform-account__text { display: none; } }
+
+/* ---- Sidebar logout with label ---- */
+.mform-logout {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 12px; margin-left: -12px;
+  color: var(--color-base-200) !important; text-decoration: none !important;
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.mform-logout:hover { background: var(--color-base-850); border-color: var(--color-base-700); color: #fff !important; }

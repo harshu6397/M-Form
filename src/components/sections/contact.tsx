@@ -3,27 +3,32 @@
 import { motion } from "framer-motion";
 import { Clock, Mail, Phone, Send, Factory } from "lucide-react";
 import { Fragment, useState } from "react";
-import { company } from "@/data/company";
+import type { SiteContent } from "@/lib/content";
+import { submitEnquiry } from "@/app/(frontend)/actions";
 
-export function Contact() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [form, setForm] = useState({
-    name: "", company: "", email: "", phone: "", message: "",
-  });
+export function Contact({ company }: Pick<SiteContent, "company">) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const emptyForm = { name: "", company: "", email: "", phone: "", message: "", website: "" };
+  const [form, setForm] = useState(emptyForm);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.id]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Saves the request to Enquiries in the admin panel.
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Quote Request from ${form.name} — ${form.company}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nProject Details:\n${form.message}`
-    );
-    window.location.href = `mailto:${company.email}?subject=${subject}&body=${body}`;
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 3000);
+    setStatus("sending");
+    const result = await submitEnquiry(form);
+    if (result.ok) {
+      setStatus("sent");
+      setForm(emptyForm);
+      setTimeout(() => setStatus("idle"), 5000);
+    } else {
+      setStatus("error");
+      setErrorMessage(result.error);
+    }
   };
 
   return (
@@ -124,11 +129,22 @@ export function Contact() {
 
             <h4 className="text-xl font-display font-bold text-foreground uppercase mb-2">Request a Quote</h4>
             <p className="text-muted-foreground text-xs mb-6">
-              Submitting will open your email client addressed to{" "}
-              <span className="text-secondary">{company.email}</span> with your details pre-filled.
+              Your request goes straight to our sales team. Prefer email? Write to{" "}
+              <span className="text-secondary">{company.email}</span>.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Spam trap: hidden from people, bots fill it in */}
+              <input
+                id="website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={handleChange}
+                className="hidden"
+                aria-hidden="true"
+              />
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
                   <label htmlFor="name" className="text-xs font-display font-bold text-foreground uppercase tracking-wider">Full Name</label>
@@ -194,11 +210,17 @@ export function Contact() {
 
               <button
                 type="submit"
-                disabled={isSubmitted}
+                disabled={status === "sending" || status === "sent"}
                 className="w-full bg-primary text-primary-foreground py-4 font-display font-bold uppercase tracking-wider hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 text-sm"
               >
-                {isSubmitted ? "Opening email client ✓" : <>Submit Request <Send size={16} /></>}
+                {status === "sending" ? "Sending…" : status === "sent" ? "Request sent ✓" : <>Submit Request <Send size={16} /></>}
               </button>
+              {status === "sent" && (
+                <p className="text-sm text-foreground" role="status">Thank you — we&apos;ve received your request and will get back to you soon.</p>
+              )}
+              {status === "error" && (
+                <p className="text-sm text-destructive" role="alert">{errorMessage}</p>
+              )}
             </form>
           </motion.div>
 

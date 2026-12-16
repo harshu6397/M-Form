@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { logoClients, textClients } from "@/data/clients";
+import type { SiteContent } from "@/lib/content";
 
-export function Clients() {
+export function Clients({ logoClients, textClients }: Pick<SiteContent, "logoClients" | "textClients">) {
   const logoRow = [...logoClients, ...logoClients, ...logoClients];
   const textRow = [...textClients, ...textClients, ...textClients];
 
