@@ -49,12 +49,14 @@ export function EventPopup() {
     setOpen(true);
   };
 
-  // While open: lock page scroll, focus the close button, Esc closes.
+  // While open: lock page scroll, focus the card, Esc closes.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
+    // Focus the card itself (not the × button), so keyboard and screen-reader
+    // users land inside the popup without a focus ring showing on the ×.
+    closeRef.current?.closest<HTMLElement>('[role="dialog"]')?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
     return () => {

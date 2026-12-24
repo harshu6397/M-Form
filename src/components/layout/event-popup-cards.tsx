@@ -13,6 +13,7 @@ type CardProps = {
 
 const dialogProps = {
   role: "dialog",
+  tabIndex: -1,
   "aria-modal": true,
   "aria-labelledby": "event-pop-title",
   "aria-describedby": "event-pop-where",
@@ -106,7 +107,7 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
   return (
     <div
       {...dialogProps}
-      className="event-pop-card relative w-full max-w-[460px] sm:max-w-[560px] overflow-hidden bg-primary text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
+      className="event-pop-card relative w-full outline-none max-w-[460px] sm:max-w-[560px] overflow-hidden bg-primary text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
     >
       <div
         aria-hidden
