@@ -41,6 +41,18 @@ function CloseButton({ onClose, closeRef, className = "" }: Omit<CardProps, "sta
   );
 }
 
+function BigDate({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  // "22 – 24 Jan 2027" → big "22 – 24", then "Jan 2027"
+  const range = ev.dateLabel.replace(/\s+[A-Za-z]{3}\s+\d{4}$/, "");
+  const monthYear = ev.dateLabel.slice(range.length).trim();
+  return (
+    <p className={`whitespace-nowrap font-display font-bold uppercase leading-none ${className}`}>
+      <span className={compact ? "text-[44px] sm:text-[46px]" : "text-[44px] sm:text-[52px]"}>{range}</span>{" "}
+      <span className={compact ? "text-[26px]" : "text-[26px] sm:text-[30px]"}>{monthYear}</span>
+    </p>
+  );
+}
+
 function LiveDot({ color }: { color: string }) {
   return (
     <span className="relative flex h-2 w-2">
@@ -83,10 +95,12 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
           <span className="block text-white/90">{ev.edition}</span>
         </h2>
 
-        <div id="event-pop-where" className="event-pop-ticket mt-6 grid grid-cols-[1fr_auto_1.35fr] items-stretch bg-white text-primary">
+        <BigDate className="mt-5 text-white" />
+
+        <div id="event-pop-where" className="event-pop-ticket mt-5 grid grid-cols-[1fr_auto_1.35fr] items-stretch bg-white text-primary">
           <div className="px-4 py-4 text-center sm:px-5">
             <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-primary/60">Hall</p>
-            <p className="font-display text-5xl font-bold leading-none sm:text-6xl">{ev.hall}</p>
+            <p className="font-display text-3xl font-bold leading-none sm:text-4xl">{ev.hall}</p>
           </div>
           <div aria-hidden className="relative w-px border-l-2 border-dashed border-primary/25">
             <span className="absolute -left-[9px] -top-2 h-4 w-4 rounded-full bg-primary" />
@@ -94,23 +108,14 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
           </div>
           <div className="bg-secondary px-4 py-4 text-center text-white sm:px-5">
             <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/75">Stall</p>
-            <p className="whitespace-nowrap font-display text-5xl font-bold leading-none sm:text-6xl">{ev.stall}</p>
+            <p className="whitespace-nowrap font-display text-3xl font-bold leading-none sm:text-4xl">{ev.stall}</p>
           </div>
         </div>
 
-        <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-white/10 py-4 text-sm">
-          <div>
-            <dt className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Dates</dt>
-            <dd className="mt-1 font-display text-base font-bold uppercase">{ev.dateLabel}</dd>
-          </div>
-          <div>
-            <dt className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Venue</dt>
-            <dd className="mt-1 flex items-start gap-1.5 leading-snug text-white/90">
-              <MapPin size={14} className="mt-0.5 shrink-0 text-blue-300" />
-              <span>{ev.venue}, {ev.city}</span>
-            </dd>
-          </div>
-        </dl>
+        <p className="mt-4 flex items-start gap-1.5 border-b border-white/10 pb-4 text-sm leading-snug text-white/85">
+          <MapPin size={15} className="mt-0.5 shrink-0 text-blue-300" />
+          <span>{ev.venue}, {ev.city}</span>
+        </p>
 
         <div className="mt-5 grid grid-cols-2 gap-3">
           <a href={ev.mapsUrl} target="_blank" rel="noopener noreferrer"
@@ -119,7 +124,7 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
           </a>
           <a href={ev.calendarUrl} target="_blank" rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 border border-white/30 px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:border-white hover:bg-white/5">
-            <CalendarPlus size={15} /> Add to calendar
+            <CalendarPlus size={15} /> <span><span className="hidden sm:inline">Add to </span>calendar</span>
           </a>
         </div>
 
@@ -157,14 +162,16 @@ function BillboardCard({ status, onClose, closeRef }: CardProps) {
             {ev.name} <span className="text-[#FFC20E]">{ev.edition}</span>
           </h2>
 
-          <div id="event-pop-where" className="event-pop-ticket mt-5 space-y-1">
+          <BigDate compact className="mt-5 text-[#FFC20E]" />
+
+          <div id="event-pop-where" className="event-pop-ticket mt-5 space-y-2 border-t border-white/10 pt-4">
             <p className="flex items-baseline gap-3 font-display font-bold uppercase leading-[0.9]">
-              <span className="w-[4.5rem] text-sm tracking-[0.2em] text-white/50">Hall</span>
-              <span className="text-[64px] text-white sm:text-[76px]">{ev.hall}</span>
+              <span className="w-[4.5rem] text-xs tracking-[0.2em] text-white/50">Hall</span>
+              <span className="text-[34px] text-white sm:text-[38px]">{ev.hall}</span>
             </p>
             <p className="flex items-baseline gap-3 font-display font-bold uppercase leading-[0.9]">
-              <span className="w-[4.5rem] text-sm tracking-[0.2em] text-white/50">Stall</span>
-              <span className="whitespace-nowrap text-[64px] text-[#FFC20E] sm:text-[76px]">{ev.stall}</span>
+              <span className="w-[4.5rem] text-xs tracking-[0.2em] text-white/50">Stall</span>
+              <span className="whitespace-nowrap text-[34px] text-white sm:text-[38px]">{ev.stall}</span>
             </p>
           </div>
         </div>
@@ -174,10 +181,6 @@ function BillboardCard({ status, onClose, closeRef }: CardProps) {
             <p className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFC20E]">
               <LiveDot color="bg-[#FFC20E]" /> {status}
             </p>
-            <div>
-              <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">Dates</p>
-              <p className="mt-1 font-display text-xl font-bold uppercase">{ev.dateLabel}</p>
-            </div>
             <div>
               <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">Venue</p>
               <p className="mt-1 leading-snug text-white/85">{ev.venue}, {ev.city}</p>
@@ -226,18 +229,20 @@ function PosterCard({ status, onClose, closeRef }: CardProps) {
           <span className="block text-blue-300">{ev.edition}</span>
         </h2>
 
+        <BigDate className="mt-5 text-white" />
+
         <div
           id="event-pop-where"
-          className="event-pop-ticket mt-6 w-full border border-white/25 bg-white/10 px-5 py-5 backdrop-blur-md"
+          className="event-pop-ticket mt-5 w-full border border-white/25 bg-white/10 px-5 py-4 backdrop-blur-md"
         >
           <div className="grid grid-cols-2 divide-x divide-white/20">
             <div>
               <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/60">Hall</p>
-              <p className="font-display text-6xl font-bold leading-none">{ev.hall}</p>
+              <p className="font-display text-4xl font-bold leading-none">{ev.hall}</p>
             </div>
             <div>
               <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/60">Stall</p>
-              <p className="whitespace-nowrap font-display text-6xl font-bold leading-none text-blue-300">{ev.stall}</p>
+              <p className="whitespace-nowrap font-display text-4xl font-bold leading-none text-blue-300">{ev.stall}</p>
             </div>
           </div>
         </div>
@@ -245,7 +250,6 @@ function PosterCard({ status, onClose, closeRef }: CardProps) {
         <p className="mt-5 flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-blue-200">
           <LiveDot color="bg-blue-300" /> {status}
         </p>
-        <p className="mt-2 font-display text-xl font-bold uppercase">{ev.dateLabel}</p>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-white/80">
           <MapPin size={14} className="text-blue-300" /> {ev.venue}, {ev.city}
         </p>
