@@ -41,14 +41,14 @@ function CloseButton({ onClose, closeRef, className = "" }: Omit<CardProps, "sta
   );
 }
 
-function BigDate({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+function BigDate({ className = "", compact = false, large = false }: { className?: string; compact?: boolean; large?: boolean }) {
   // "22 – 24 Jan 2027" → big "22 – 24", then "Jan 2027"
   const range = ev.dateLabel.replace(/\s+[A-Za-z]{3}\s+\d{4}$/, "");
   const monthYear = ev.dateLabel.slice(range.length).trim();
   return (
     <p className={`whitespace-nowrap font-display font-bold uppercase leading-none ${className}`}>
-      <span className={compact ? "text-[44px] sm:text-[46px]" : "text-[44px] sm:text-[52px]"}>{range}</span>{" "}
-      <span className={compact ? "text-[26px]" : "text-[26px] sm:text-[30px]"}>{monthYear}</span>
+      <span className={compact ? "text-[44px] sm:text-[46px]" : large ? "text-[44px] sm:text-[64px]" : "text-[44px] sm:text-[52px]"}>{range}</span>{" "}
+      <span className={compact ? "text-[26px]" : large ? "text-[26px] sm:text-[36px]" : "text-[26px] sm:text-[30px]"}>{monthYear}</span>
     </p>
   );
 }
@@ -68,7 +68,7 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
   return (
     <div
       {...dialogProps}
-      className="event-pop-card relative w-full max-w-[460px] overflow-hidden bg-primary text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
+      className="event-pop-card relative w-full max-w-[460px] sm:max-w-[560px] overflow-hidden bg-primary text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
     >
       <div
         aria-hidden
@@ -84,52 +84,52 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
 
       <CloseButton onClose={onClose} closeRef={closeRef} className="right-3 top-4 text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-white" />
 
-      <div className="relative px-6 pb-6 pt-6 sm:px-8 sm:pt-7">
-        <p className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-blue-200">
+      <div className="relative px-6 pb-6 pt-6 sm:px-10 sm:pb-8 sm:pt-9">
+        <p className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-blue-200 sm:text-xs">
           <LiveDot color="bg-blue-300" />
           {status}
         </p>
 
-        <h2 id="event-pop-title" className="mt-3 font-display text-[26px] font-bold uppercase leading-[1.1] sm:text-3xl">
+        <h2 id="event-pop-title" className="mt-3 font-display text-[26px] font-bold uppercase leading-[1.1] sm:text-[38px]">
           Meet us at <span className="text-blue-300">{ev.name}</span>
           <span className="block text-white/90">{ev.edition}</span>
         </h2>
 
-        <BigDate className="mt-5 text-white" />
+        <BigDate large className="mt-5 text-white sm:mt-6" />
 
-        <div id="event-pop-where" className="event-pop-ticket mt-5 grid grid-cols-[1fr_auto_1.35fr] items-stretch bg-white text-primary">
-          <div className="px-4 py-4 text-center sm:px-5">
-            <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-primary/60">Hall</p>
-            <p className="font-display text-3xl font-bold leading-none sm:text-4xl">{ev.hall}</p>
+        <div id="event-pop-where" className="event-pop-ticket mt-5 sm:mt-6 grid grid-cols-[1fr_auto_1.35fr] items-stretch bg-white text-primary">
+          <div className="px-4 py-4 text-center sm:px-5 sm:py-5">
+            <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-primary/60 sm:text-[11px]">Hall</p>
+            <p className="font-display text-3xl font-bold leading-none sm:mt-1 sm:text-5xl">{ev.hall}</p>
           </div>
           <div aria-hidden className="relative w-px border-l-2 border-dashed border-primary/25">
             <span className="absolute -left-[9px] -top-2 h-4 w-4 rounded-full bg-primary" />
             <span className="absolute -bottom-2 -left-[9px] h-4 w-4 rounded-full bg-primary" />
           </div>
-          <div className="bg-secondary px-4 py-4 text-center text-white sm:px-5">
-            <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/75">Stall</p>
-            <p className="whitespace-nowrap font-display text-3xl font-bold leading-none sm:text-4xl">{ev.stall}</p>
+          <div className="bg-secondary px-4 py-4 text-center text-white sm:px-5 sm:py-5">
+            <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/75 sm:text-[11px]">Stall</p>
+            <p className="whitespace-nowrap font-display text-3xl font-bold leading-none sm:mt-1 sm:text-5xl">{ev.stall}</p>
           </div>
         </div>
 
-        <p className="mt-4 flex items-start gap-1.5 border-b border-white/10 pb-4 text-sm leading-snug text-white/85">
+        <p className="mt-4 flex items-start gap-1.5 border-b border-white/10 pb-4 text-sm leading-snug text-white/85 sm:mt-5 sm:pb-5 sm:text-base">
           <MapPin size={15} className="mt-0.5 shrink-0 text-blue-300" />
           <span>{ev.venue}, {ev.city}</span>
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4">
           <a href={ev.mapsUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-secondary px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-blue-500">
+            className="flex items-center justify-center gap-2 bg-secondary px-4 py-3 font-display text-xs sm:py-4 sm:text-[13px] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-blue-500">
             <Navigation size={15} /> Directions
           </a>
           <a href={ev.calendarUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 border border-white/30 px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:border-white hover:bg-white/5">
+            className="flex items-center justify-center gap-2 border border-white/30 px-4 py-3 font-display text-xs sm:py-4 sm:text-[13px] font-bold uppercase tracking-[0.12em] text-white transition hover:border-white hover:bg-white/5">
             <CalendarPlus size={15} /> <span><span className="hidden sm:inline">Add to </span>calendar</span>
           </a>
         </div>
 
         <button type="button" onClick={onClose}
-          className="mt-4 w-full text-center text-xs text-white/55 underline-offset-4 transition hover:text-white hover:underline">
+          className="mt-4 w-full text-center text-xs text-white/55 sm:text-sm underline-offset-4 transition hover:text-white hover:underline">
           Continue to website
         </button>
       </div>
