@@ -69,7 +69,7 @@ export function EventPopup() {
     <>
       {open && (
         <div
-          className="event-pop-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#050b24]/45 p-4 backdrop-blur-[2px]"
+          className="event-pop-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#050b24]/60 p-4 backdrop-blur-[2px]"
           onClick={close}
         >
           <Card status={status} onClose={close} closeRef={closeRef} />
