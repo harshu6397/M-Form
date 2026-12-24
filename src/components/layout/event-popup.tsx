@@ -6,15 +6,21 @@ import { Card } from "./event-popup-cards";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** "Starts in 29 days", "Starts tomorrow", "Happening now · Day 2" */
+const IST_OFFSET = 5.5 * 60 * 60 * 1000; // India has no daylight saving
+
+/** Calendar day in India as a running number, whatever the visitor's own time zone. */
+const istDay = (ms: number) => Math.floor((ms + IST_OFFSET) / DAY);
+
+/**
+ * "Starts in 29 days", "Starts tomorrow", "Starts today", "Happening now · Day 2".
+ * Days change at midnight India time; "Happening now" begins when doors open.
+ */
 function statusLabel(now: number) {
   const start = new Date(ev.startsAt).getTime();
-  if (now >= start) {
-    const day = Math.floor((now - start) / DAY) + 1;
-    return `Happening now · Day ${Math.min(day, 3)}`;
-  }
-  const days = Math.ceil((start - now) / DAY);
-  if (days <= 1) return "Starts tomorrow";
+  const days = istDay(start) - istDay(now);
+  if (now >= start) return `Happening now · Day ${Math.min(1 - days, 3)}`;
+  if (days === 0) return "Starts today";
+  if (days === 1) return "Starts tomorrow";
   return `Starts in ${days} days`;
 }
 
