@@ -50,6 +50,47 @@ function BigDate({ className = "" }: { className?: string }) {
   );
 }
 
+/**
+ * "Hyderabad ki pehchaan": a map pin with the Charminar inside, drawn here
+ * (not copied from the ACETECH banner) so it is crisp at any size.
+ */
+function CharminarPin({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 60" className={className} role="img" aria-label="Charminar, Hyderabad">
+      {/* pin with a light ring */}
+      <path
+        d="M24 2C12.4 2 3 11.2 3 22.6 3 37 24 58 24 58s21-21 21-35.4C45 11.2 35.6 2 24 2z"
+        fill="hsl(var(--secondary))"
+        stroke="#bfdbfe"
+        strokeWidth="2"
+      />
+      <g fill="#fff">
+        {/* two minarets: spire, dome, shaft, balcony rings */}
+        <rect x="14.1" y="7.5" width="0.9" height="3.2" />
+        <circle cx="14.55" cy="12" r="2.3" />
+        <rect x="12.6" y="13.5" width="3.9" height="23" />
+        <rect x="11.6" y="19.5" width="5.9" height="1.3" />
+        <rect x="11.6" y="27" width="5.9" height="1.3" />
+        <rect x="33" y="7.5" width="0.9" height="3.2" />
+        <circle cx="33.45" cy="12" r="2.3" />
+        <rect x="31.5" y="13.5" width="3.9" height="23" />
+        <rect x="30.5" y="19.5" width="5.9" height="1.3" />
+        <rect x="30.5" y="27" width="5.9" height="1.3" />
+        {/* gallery and main body */}
+        <rect x="16.5" y="17" width="15" height="2.2" />
+        <rect x="16.5" y="20.2" width="15" height="16.3" />
+      </g>
+      {/* small upper arches and the big central arch, cut out in the pin colour */}
+      <g fill="hsl(var(--secondary))">
+        <rect x="18.3" y="21.6" width="2.4" height="2.6" rx="1.1" />
+        <rect x="22.8" y="21.6" width="2.4" height="2.6" rx="1.1" />
+        <rect x="27.3" y="21.6" width="2.4" height="2.6" rx="1.1" />
+        <path d="M19.6 36.5V30.2Q19.6 27.2 24 25.4Q28.4 27.2 28.4 30.2V36.5Z" />
+      </g>
+    </svg>
+  );
+}
+
 function LiveDot({ color }: { color: string }) {
   return (
     <span className="relative flex h-2 w-2">
@@ -89,7 +130,10 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
 
         <h2 id="event-pop-title" className="mt-3 font-display text-[26px] font-bold uppercase leading-[1.1] sm:text-[38px]">
           Meet us at <span className="text-blue-300">{ev.name}</span>
-          <span className="block text-white/90">{ev.edition}</span>
+          <span className="flex items-end gap-2 text-white/90 sm:gap-3">
+            {ev.edition}
+            <CharminarPin className="h-12 w-10 shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)] sm:h-[68px] sm:w-[54px]" />
+          </span>
         </h2>
 
         <BigDate className="mt-5 text-white sm:mt-6" />
