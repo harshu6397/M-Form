@@ -2,6 +2,7 @@
 
 import type { RefObject } from "react";
 import { CalendarPlus, MapPin, Navigation, X } from "lucide-react";
+import acetechLogo from "@/assets/brand/acetech-logo.webp";
 import { upcomingEvent as ev } from "@/data/event";
 
 type CardProps = {
@@ -93,18 +94,25 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
 
         <BigDate className="mt-5 text-white sm:mt-6" />
 
-        <div id="event-pop-where" className="event-pop-ticket mt-5 sm:mt-6 grid grid-cols-[1fr_auto_1.35fr] items-stretch bg-white text-primary">
-          <div className="px-4 py-4 text-center sm:px-5 sm:py-5">
-            <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-primary/60 sm:text-[11px]">Hall</p>
-            <p className="font-display text-3xl font-bold leading-none sm:mt-1 sm:text-5xl">{ev.hall}</p>
+        <div id="event-pop-where" className="event-pop-ticket mt-5 sm:mt-6">
+          <div className="flex items-center justify-center bg-white px-6 py-3 sm:py-4">
+            <img
+              src={acetechLogo.src}
+              alt={`${ev.name} logo`}
+              width={acetechLogo.width}
+              height={acetechLogo.height}
+              className="h-20 w-auto sm:h-28"
+            />
           </div>
-          <div aria-hidden className="relative w-px border-l-2 border-dashed border-primary/25">
-            <span className="absolute -left-[9px] -top-2 h-4 w-4 rounded-full bg-primary" />
-            <span className="absolute -bottom-2 -left-[9px] h-4 w-4 rounded-full bg-primary" />
-          </div>
-          <div className="bg-secondary px-4 py-4 text-center text-white sm:px-5 sm:py-5">
-            <p className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/75 sm:text-[11px]">Stall</p>
-            <p className="whitespace-nowrap font-display text-3xl font-bold leading-none sm:mt-1 sm:text-5xl">{ev.stall}</p>
+          <div className="grid grid-cols-2 text-center">
+            <div className="border-b border-l border-white/20 px-4 py-2.5 sm:py-3">
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/60 sm:text-[11px]">Hall</span>{" "}
+              <span className="ml-1 font-display text-2xl font-bold leading-none sm:text-[28px]">{ev.hall}</span>
+            </div>
+            <div className="bg-secondary px-4 py-2.5 sm:py-3">
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-white/75 sm:text-[11px]">Stall</span>{" "}
+              <span className="ml-1 whitespace-nowrap font-display text-2xl font-bold leading-none sm:text-[28px]">{ev.stall}</span>
+            </div>
           </div>
         </div>
 
