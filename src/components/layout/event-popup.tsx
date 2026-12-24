@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { upcomingEvent as ev } from "@/data/event";
 import { Card, type Variant } from "./event-popup-cards";
 
-const SEEN_KEY = `mform-event-seen:${ev.id}`;
 const DAY = 24 * 60 * 60 * 1000;
 
 /** "Starts in 29 days", "Starts tomorrow", "Happening now · Day 2" */
@@ -21,7 +20,7 @@ function statusLabel(now: number) {
 
 /**
  * Welcome popup announcing M-FORM's stall at an exhibition. Opens shortly
- * after the page loads, once per browser session, and never after the event
+ * after the page loads, every time someone opens the site, and never after the event
  * has ended. After it is closed a small chip stays in the corner to reopen it.
  */
 export function EventPopup() {
@@ -40,14 +39,12 @@ export function EventPopup() {
     // Design preview: ?popup=1|2|3 (default 1)
     const v = Number(new URLSearchParams(location.search).get("popup"));
     if (v === 2 || v === 3) setVariant(v);
-    if (sessionStorage.getItem(SEEN_KEY)) return;
     const t = setTimeout(() => setOpen(true), 900);
     return () => clearTimeout(t);
   }, []);
 
   const close = useCallback(() => {
     setOpen(false);
-    sessionStorage.setItem(SEEN_KEY, "1");
     lastFocus.current?.focus?.();
   }, []);
 
