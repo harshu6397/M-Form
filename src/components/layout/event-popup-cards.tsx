@@ -132,7 +132,7 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
           Meet us at <span className="text-blue-300">{ev.name}</span>
           <span className="flex items-end gap-2 text-white/90 sm:gap-3">
             {ev.edition}
-            <Charminar className="h-11 w-auto shrink-0 text-blue-300 sm:h-[60px]" />
+            <Charminar className="h-9 w-auto shrink-0 text-blue-300 sm:h-12" />
           </span>
         </h2>
 
