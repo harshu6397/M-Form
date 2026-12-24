@@ -71,13 +71,12 @@ export function Services({ services }: Pick<SiteContent, "services">) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-10"
+          className="mt-14 grid grid-cols-3 gap-4 md:gap-8 border-t border-white/10 pt-10"
         >
           {[
-            { value: "14+", label: "Projects Delivered" },
-            { value: "7+", label: "Reputed Clients" },
+            { value: "100+", label: "Projects Delivered" },
+            { value: "10+", label: "Ongoing Projects" },
             { value: "100%", label: "Monolithic Capability" },
-            { value: "2", label: "Facilities in Hyderabad" },
           ].map((stat, i) => (
             <div key={i} className="text-center">
               <div className="text-3xl font-display font-bold text-secondary mb-1">{stat.value}</div>
