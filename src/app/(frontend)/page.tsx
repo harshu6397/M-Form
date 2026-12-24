@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
+import { EventPopup } from "@/components/layout/event-popup";
 import { Hero } from '@/components/sections/hero';
 import { About } from '@/components/sections/about';
 import { Services } from '@/components/sections/services';
@@ -75,6 +76,7 @@ export default async function Home() {
         <Leadership directors={content.directors} consultancy={content.consultancy} />
         <Contact company={content.company} />
         <Footer company={content.company} />
+        <EventPopup />
       </div>
     </>
   );
