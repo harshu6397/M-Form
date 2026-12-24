@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { upcomingEvent as ev } from "@/data/event";
-import { Card, type Variant } from "./event-popup-cards";
+import { Card } from "./event-popup-cards";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -27,7 +27,6 @@ export function EventPopup() {
   const [active, setActive] = useState(false); // event not over yet
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
-  const [variant, setVariant] = useState<Variant>(1);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
@@ -36,9 +35,6 @@ export function EventPopup() {
     if (now > new Date(ev.endsAt).getTime()) return;
     setActive(true);
     setStatus(statusLabel(now));
-    // Design preview: ?popup=1|2|3 (default 1)
-    const v = Number(new URLSearchParams(location.search).get("popup"));
-    if (v === 2 || v === 3) setVariant(v);
     const t = setTimeout(() => setOpen(true), 900);
     return () => clearTimeout(t);
   }, []);
@@ -76,7 +72,7 @@ export function EventPopup() {
           className="event-pop-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#050b24]/80 p-4 backdrop-blur-sm"
           onClick={close}
         >
-          <Card variant={variant} status={status} onClose={close} closeRef={closeRef} />
+          <Card status={status} onClose={close} closeRef={closeRef} />
         </div>
       )}
 
