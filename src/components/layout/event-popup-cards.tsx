@@ -51,41 +51,41 @@ function BigDate({ className = "" }: { className?: string }) {
 }
 
 /**
- * "Hyderabad ki pehchaan": a map pin with the Charminar inside, drawn here
- * (not copied from the ACETECH banner) so it is crisp at any size.
+ * "Hyderabad ki pehchaan": the Charminar, drawn here (not copied from the
+ * ACETECH banner) so it is crisp at any size. Uses the current text colour;
+ * the arches are cut out so the card shows through.
  */
-function CharminarPin({ className = "" }: { className?: string }) {
+function Charminar({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 60" className={className} role="img" aria-label="Charminar, Hyderabad">
-      {/* pin with a light ring */}
-      <path
-        d="M24 2C12.4 2 3 11.2 3 22.6 3 37 24 58 24 58s21-21 21-35.4C45 11.2 35.6 2 24 2z"
-        fill="hsl(var(--secondary))"
-        stroke="#bfdbfe"
-        strokeWidth="2"
-      />
-      <g fill="#fff">
-        {/* two minarets: spire, dome, shaft, balcony rings */}
-        <rect x="14.1" y="7.5" width="0.9" height="3.2" />
-        <circle cx="14.55" cy="12" r="2.3" />
-        <rect x="12.6" y="13.5" width="3.9" height="23" />
-        <rect x="11.6" y="19.5" width="5.9" height="1.3" />
-        <rect x="11.6" y="27" width="5.9" height="1.3" />
-        <rect x="33" y="7.5" width="0.9" height="3.2" />
-        <circle cx="33.45" cy="12" r="2.3" />
-        <rect x="31.5" y="13.5" width="3.9" height="23" />
-        <rect x="30.5" y="19.5" width="5.9" height="1.3" />
-        <rect x="30.5" y="27" width="5.9" height="1.3" />
-        {/* gallery and main body */}
-        <rect x="16.5" y="17" width="15" height="2.2" />
-        <rect x="16.5" y="20.2" width="15" height="16.3" />
-      </g>
-      {/* small upper arches and the big central arch, cut out in the pin colour */}
-      <g fill="hsl(var(--secondary))">
-        <rect x="18.3" y="21.6" width="2.4" height="2.6" rx="1.1" />
-        <rect x="22.8" y="21.6" width="2.4" height="2.6" rx="1.1" />
-        <rect x="27.3" y="21.6" width="2.4" height="2.6" rx="1.1" />
-        <path d="M19.6 36.5V30.2Q19.6 27.2 24 25.4Q28.4 27.2 28.4 30.2V36.5Z" />
+    <svg viewBox="0 0 40 46" className={className} role="img" aria-label="Charminar, Hyderabad" fill="currentColor">
+      <defs>
+        <mask id="charminar-cutouts">
+          <rect width="40" height="46" fill="#fff" />
+          {/* big central arch */}
+          <path d="M13.5 46V31Q13.5 26.5 20 23.5Q26.5 26.5 26.5 31V46Z" fill="#000" />
+          {/* row of small arches */}
+          <path d="M11 22.5v-2.2a1.5 1.5 0 0 1 3 0v2.2zM16.5 22.5v-2.2a1.5 1.5 0 0 1 3 0v2.2zM20.5 22.5v-2.2a1.5 1.5 0 0 1 3 0v2.2zM26 22.5v-2.2a1.5 1.5 0 0 1 3 0v2.2z" fill="#000" />
+        </mask>
+      </defs>
+      <g mask="url(#charminar-cutouts)">
+        {/* left minaret: spire, dome, shaft, balconies */}
+        <rect x="4.4" y="0" width="1.2" height="4.5" />
+        <circle cx="5" cy="7.2" r="3.2" />
+        <rect x="2.6" y="9" width="4.8" height="37" />
+        <rect x="1.2" y="16" width="7.6" height="1.6" />
+        <rect x="1.2" y="25" width="7.6" height="1.6" />
+        <rect x="1.2" y="34" width="7.6" height="1.6" />
+        {/* right minaret */}
+        <rect x="34.4" y="0" width="1.2" height="4.5" />
+        <circle cx="35" cy="7.2" r="3.2" />
+        <rect x="32.6" y="9" width="4.8" height="37" />
+        <rect x="31.2" y="16" width="7.6" height="1.6" />
+        <rect x="31.2" y="25" width="7.6" height="1.6" />
+        <rect x="31.2" y="34" width="7.6" height="1.6" />
+        {/* parapet, gallery and main body */}
+        <rect x="7.4" y="13.2" width="25.2" height="1.4" />
+        <rect x="8.4" y="15.6" width="23.2" height="2.2" />
+        <rect x="7.4" y="18.6" width="25.2" height="27.4" />
       </g>
     </svg>
   );
@@ -132,7 +132,7 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
           Meet us at <span className="text-blue-300">{ev.name}</span>
           <span className="flex items-end gap-2 text-white/90 sm:gap-3">
             {ev.edition}
-            <CharminarPin className="h-12 w-10 shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)] sm:h-[68px] sm:w-[54px]" />
+            <Charminar className="h-11 w-auto shrink-0 text-blue-300 sm:h-[60px]" />
           </span>
         </h2>
 
