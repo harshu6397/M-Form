@@ -122,17 +122,19 @@ function TicketCard({ status, onClose, closeRef }: CardProps) {
 
       <CloseButton onClose={onClose} closeRef={closeRef} className="right-3 top-4 text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-white" />
 
-      <div className="relative px-6 pb-6 pt-6 sm:px-10 sm:pb-8 sm:pt-9">
+      <div className="relative px-5 pb-6 pt-6 sm:px-10 sm:pb-8 sm:pt-9">
         <p className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-blue-200 sm:text-xs">
           <LiveDot color="bg-blue-300" />
           {status}
         </p>
 
-        <h2 id="event-pop-title" className="mt-3 font-display text-[26px] font-bold uppercase leading-[1.1] sm:text-[38px]">
-          Meet us at <span className="text-blue-300">{ev.name}</span>
+        <h2 id="event-pop-title" className="mt-3 whitespace-nowrap font-display text-[20px] font-bold uppercase leading-[1.15] sm:text-[33px]">
+          <span className="block">
+            We&apos;re exhibiting at <span className="text-blue-300">{ev.name}</span>
+          </span>
           <span className="flex items-end gap-2 text-white/90 sm:gap-3">
             {ev.edition}
-            <Charminar className="h-9 w-auto shrink-0 text-blue-300 sm:h-12" />
+            <Charminar className="h-8 w-auto shrink-0 text-blue-300 sm:h-11" />
           </span>
         </h2>
 
