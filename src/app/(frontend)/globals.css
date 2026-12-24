@@ -167,6 +167,8 @@
   60% { transform: scale(1.04) rotate(0.5deg); opacity: 1; }
   100% { transform: none; }
 }
+@keyframes event-pop-tape { to { background-position: 40px 0; } }
+.event-pop-tape { background-size: 40px 40px; animation: event-pop-tape 1.2s linear infinite; }
 @keyframes event-pop-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
 .event-pop-backdrop { animation: event-pop-fade 0.3s ease-out both; }
 .event-pop-card { animation: event-pop-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -174,5 +176,5 @@
 .event-pop-ping { animation: event-pop-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
 .event-pop-chip { animation: event-pop-fade 0.4s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .event-pop-backdrop, .event-pop-card, .event-pop-ticket, .event-pop-ping, .event-pop-chip { animation: none; }
+  .event-pop-backdrop, .event-pop-card, .event-pop-ticket, .event-pop-ping, .event-pop-chip, .event-pop-tape { animation: none; }
 }
